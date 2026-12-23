@@ -36,21 +36,21 @@
 	}
 	var MAIL = '<a href="mailto:' + LINKS.email + '">' + LINKS.email + '</a>';
 
-	// Skills with the self-rated level shown on the page.
+	// Core skills (the page shows no levels).
 	var SKILLS = [
-		{ name: 'Python', level: 90, keys: ['python'] },
-		{ name: 'SQL', level: 85, keys: ['sql'] },
-		{ name: 'Git & GitHub', level: 80, keys: ['git', 'version control'] },
-		{ name: 'Data Science', level: 75, keys: ['data science'] },
-		{ name: 'Machine Learning', level: 70, keys: ['machine learning', 'ml'] },
-		{ name: 'Power BI', level: 65, keys: ['power bi', 'powerbi'] },
-		{ name: 'Statistics', level: 60, keys: ['statistics', 'stats', 'statistical'] },
-		{ name: 'Generative AI', level: 50, keys: ['generative ai', 'gen ai', 'genai', 'llm', 'llms'] },
-		{ name: 'Agentic AI', level: 40, keys: ['agentic ai', 'agentic', 'ai agent', 'ai agents'] },
-		{ name: 'Deep Learning', level: 35, keys: ['deep learning', 'neural network', 'neural networks'] }
+		{ name: 'Python', keys: ['python'] },
+		{ name: 'SQL', keys: ['sql'] },
+		{ name: 'Git & GitHub', keys: ['git', 'version control'] },
+		{ name: 'Data Science', keys: ['data science'] },
+		{ name: 'Machine Learning', keys: ['machine learning', 'ml'] },
+		{ name: 'Power BI', keys: ['power bi', 'powerbi'] },
+		{ name: 'Statistics', keys: ['statistics', 'stats', 'statistical'] },
+		{ name: 'Generative AI', keys: ['generative ai', 'gen ai', 'genai', 'llm', 'llms'] },
+		{ name: 'Agentic AI', keys: ['agentic ai', 'agentic', 'ai agent', 'ai agents'] },
+		{ name: 'Deep Learning', keys: ['deep learning', 'neural network', 'neural networks'] }
 	];
 
-	// Tools and other skills listed on the page (no level given).
+	// Tools and other skills listed on the page.
 	var TOOLS = [
 		['Jupyter Notebook', ['jupyter']], ['Google Colab', ['colab']], ['VS Code', ['vs code', 'vscode']],
 		['Anaconda', ['anaconda']], ['MySQL', ['mysql']], ['MongoDB', ['mongodb', 'mongo']],
@@ -161,14 +161,17 @@
 		{
 			id: 'skills',
 			kw: ['skill', 'skills', 'expertise', 'expert', 'proficient', 'proficiency', 'good at', 'strong', 'strength', 'strengths', 'tech stack', 'stack', 'technologies', 'technology', 'tools', 'tool', 'programming', 'languages he knows', 'frameworks', 'libraries', 'know', 'knows'],
-			a: function () {
-				var rows = SKILLS.map(function (s) {
-					return '<div class="aac-skill"><span>' + s.name + '</span><span>' + s.level + '%</span>' +
-						'<i><b style="width:' + s.level + '%"></b></i></div>';
-				}).join('');
-				return '<b>Aasim\'s core skills</b>' + rows +
-					'<b>Tools:</b> Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch, LangChain, LangGraph, LlamaIndex, Hugging Face, FastAPI, Streamlit, Docker, MLflow, MySQL, MongoDB, Tableau, Spark, Databricks, AWS, Azure and GCP.';
-			}
+			// Same groups as the Skills & Expertise section on the page.
+			a: '<b>Aasim\'s Skills &amp; Expertise</b>' +
+				'<ul>' +
+				'<li><b>Languages &amp; Notebooks:</b> Python, SQL, Jupyter, Google Colab, Anaconda</li>' +
+				'<li><b>Data Analysis &amp; Visualization:</b> Pandas, NumPy, Matplotlib, Seaborn, Power BI, Tableau, Excel</li>' +
+				'<li><b>Machine Learning &amp; Deep Learning:</b> Scikit-learn, TensorFlow, PyTorch, MLflow</li>' +
+				'<li><b>Generative &amp; Agentic AI:</b> Hugging Face, LangChain, LangGraph, LlamaIndex, OpenAI API, Ollama, ChromaDB, FAISS</li>' +
+				'<li><b>Databases &amp; Big Data:</b> MySQL, MongoDB, Apache Spark, Databricks</li>' +
+				'<li><b>Deployment, Cloud &amp; Tools:</b> FastAPI, Streamlit, Docker, AWS, Azure, Google Cloud, Git, GitHub, VS Code</li>' +
+				'</ul>' +
+				'<a href="#skills-section">See the Skills section</a> for the full overview.'
 		},
 		{
 			id: 'projects',
@@ -245,7 +248,7 @@
 			kw: ['hire', 'hiring', 'recruit', 'recruiter', 'available', 'availability', 'open to work', 'opportunity', 'opportunities', 'freelance', 'why should', 'fit for', 'suitable', 'join', 'vacancy', 'opening', 'role for', 'looking for'],
 			a: 'Aasim is a strong fit for data and AI roles:' +
 				'<ul>' +
-				'<li>Hands-on in Python (90%), SQL (85%), Machine Learning and Power BI.</li>' +
+				'<li>Hands-on in Python, SQL, Machine Learning and Power BI.</li>' +
 				'<li>Builds complete products: deployed full-stack ML apps such as the SmartCity Analytics Platform and the Sales Forecasting System.</li>' +
 				'<li>Works with modern Generative AI and Agentic AI tools: LangChain, LangGraph, RAG and LLM APIs.</li>' +
 				'<li>Can explain insights to non-technical stakeholders through reports and dashboards.</li>' +
@@ -292,7 +295,7 @@
 	// "Hire Me" card for recruiters: why Aasim fits, then one-tap contact buttons.
 	var HIRE_SUBJECT = encodeURIComponent('Job opportunity for Mohd Aasim Ansari');
 	var HIRE_HTML =
-		'<b>💼 Hire Aasim</b><br>Data Scientist with hands-on Python (90%), SQL (85%), Machine Learning, Power BI and Generative AI. ' +
+		'<b>💼 Hire Aasim</b><br>Data Scientist with hands-on Python, SQL, Machine Learning, Power BI and Generative AI. ' +
 		'He builds and deploys complete AI products, and is open to Data Scientist, Data Analyst, ML Engineer, AI Engineer and Generative AI roles.' +
 		'<div class="aac-btns">' +
 		'<a href="mailto:' + LINKS.email + '?subject=' + HIRE_SUBJECT + '">✉️ Email Aasim</a>' +
@@ -374,8 +377,8 @@
 
 	function skillAnswer(found) {
 		var parts = found.slice(0, 4).map(function (s) {
-			return s.level
-				? '<b>' + s.name + '</b>: yes, a core skill, self-rated at ' + s.level + '%.'
+			return s.keys // entries from SKILLS (core skills); tools have only a name
+				? '<b>' + s.name + '</b>: yes, it is one of Aasim\'s core skills.'
 				: '<b>' + s.name + '</b>: yes, it is part of Aasim\'s toolkit.';
 		});
 		return parts.join('<br>') + '<br><br>Ask me about his <b>projects</b> to see these skills in action.';
@@ -516,10 +519,6 @@
 		'.aac-bot .aac-btns a:hover{background:#ffcd66}',
 		'.aac-follow{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}',
 		'.aac-follow .aac-chip{font-size:11.5px;padding:4px 10px}',
-		'.aac-skill{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:12.5px;margin:8px 0 0}',
-		'.aac-skill:last-of-type{margin-bottom:10px}',
-		'.aac-skill i{flex:0 0 100%;height:5px;background:#3a3a3a;border-radius:3px;margin-top:3px;overflow:hidden;display:block}',
-		'.aac-skill i b{display:block;height:100%;background:var(--st-accent,#ffbd39);border-radius:3px}',
 		'.aac-typing{display:flex;gap:4px;padding:14px 13px}',
 		'.aac-typing span{width:7px;height:7px;border-radius:50%;background:#999;animation:aac-dot 1s infinite}',
 		'.aac-typing span:nth-child(2){animation-delay:.15s}.aac-typing span:nth-child(3){animation-delay:.3s}',
@@ -548,7 +547,6 @@
 		'.aac-light .aac-bot .aac-btns a{color:#111}',
 		'.aac-light .aac-src{border-top-color:#ddd}',
 		'.aac-light .aac-src p{color:#666}',
-		'.aac-light .aac-skill i{background:#e2e2e2}',
 		'.aac-light .aac-chips,.aac-light .aac-form{border-top-color:#eee}',
 		'.aac-light .aac-chip{color:#8a5a00;border-color:#e0a82e}',
 		'.aac-light .aac-chip:hover,.aac-light .aac-chip.aac-hire{background:var(--st-accent,#ffbd39);color:#111}',

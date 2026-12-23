@@ -1,0 +1,140 @@
+/* Skills & Expertise section: category cards with icon tiles.
+   Colors follow the site theme (js/site-theme.js); without it they use the original yellow. */
+
+.sk-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 28px;
+	align-items: start;
+	padding-bottom: 2em;
+}
+
+.sk-card {
+	background: rgba(255, 255, 255, 0.035);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 24px;
+	padding: 30px 24px 26px;
+	transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.sk-card:hover {
+	border-color: var(--st-accent, #ffbd39);
+	box-shadow: 0 0 28px -6px var(--st-accent, #ffbd39);
+	transform: translateY(-4px);
+}
+
+.sk-card h3 {
+	color: #fff;
+	font-size: 21px;
+	font-weight: 600;
+	text-align: center;
+	margin: 0 0 22px;
+	padding-bottom: 18px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sk-card h3 span {
+	color: var(--st-accent, #ffbd39);
+	margin-right: 6px;
+}
+
+.sk-items {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+	gap: 14px;
+}
+
+.sk-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 9px;
+}
+
+.sk-tile {
+	width: 86px;
+	height: 86px;
+	border-radius: 20px;
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.sk-item:hover .sk-tile {
+	transform: translateY(-5px) scale(1.05);
+	border-color: var(--st-accent, #ffbd39);
+	background: rgba(255, 255, 255, 0.08);
+}
+
+/* Round badge holding the logo (light, so dark logos stay visible) */
+.sk-icon {
+	width: 54px;
+	height: 54px;
+	border-radius: 50%;
+	background: #f4f4f4;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.sk-icon img {
+	width: 32px;
+	height: 32px;
+	object-fit: contain;
+}
+
+/* Letter badge for tools without a logo (or if a logo fails to load) */
+.sk-mono {
+	background: var(--c, #555);
+	color: var(--t, #fff);
+	font-weight: 700;
+	font-size: 15px;
+	letter-spacing: -0.02em;
+}
+
+.sk-name {
+	color: #cfcfcf;
+	font-size: 13.5px;
+	line-height: 1.3;
+	font-weight: 500;
+}
+
+.sk-item:hover .sk-name {
+	color: #fff;
+}
+
+@media (max-width: 1199.98px) {
+	.sk-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767.98px) {
+	.sk-grid {
+		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+	.sk-items {
+		grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+	}
+	.sk-tile {
+		width: 76px;
+		height: 76px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sk-card,
+	.sk-tile {
+		transition: none;
+	}
+	.sk-card:hover,
+	.sk-item:hover .sk-tile {
+		transform: none;
+	}
+}
