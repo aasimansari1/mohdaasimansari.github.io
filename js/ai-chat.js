@@ -70,7 +70,7 @@
 	// Technologies that appear only in a job or project description.
 	var CONTEXT_SKILLS = [
 		[['html', 'css', 'javascript', 'js', 'react', 'reactjs', 'frontend', 'front end', 'web development'],
-			'Aasim used <b>HTML, CSS, JavaScript and React.js</b> as a Web Developer at TechnoHacks (2024–2025), where he built responsive websites and worked with REST APIs.'],
+			'Aasim used <b>HTML, CSS, JavaScript and React.js</b> as a Web Developer at TechnoHacks (2024–2025), where he built responsive websites and worked with REST APIs. He also built the React front ends of his SmartCity Analytics Platform and Sales Forecasting System.'],
 		[['nextjs', 'next js', 'typescript', 'tailwind'],
 			'Aasim used <b>Next.js 14, TypeScript and Tailwind CSS</b> to build ' + ext('https://resume.technobites.tech/', 'Veltrix Resume') + ', a resume builder with 40 ATS-friendly templates and PDF export.'],
 		[['time series', 'forecasting'],
@@ -82,13 +82,13 @@
 	var PROJECTS_HTML =
 		'Here are Aasim\'s featured projects:' +
 		'<ul>' +
-		'<li><b>SmartCity Analytics Platform</b>: AI-powered full-stack urban data analytics. ' + ext('https://smart-city-analytics-platform.onrender.com/login', 'Live') + ' · ' + ext('https://github.com/aasimansari1/smart-city-analytics-platform', 'Code') + '</li>' +
-		'<li><b>Sales Forecasting System</b>: five ML models, anomaly detection, RFM segmentation. ' + ext('https://salescast-ai.onrender.com/dashboard', 'Live') + ' · ' + ext('https://github.com/aasimansari1/Sales-Forecasting-System', 'Code') + '</li>' +
-		'<li><b>AI-Powered Job Salary Estimator</b>: ML salary prediction app. ' + ext('https://ai-powered-job-salary-estimator-5xngxaqnvtahas44bsxbys.streamlit.app/', 'Live') + ' · ' + ext('https://github.com/aasimansari1/AI-Powered-Job-Salary-Estimator', 'Code') + '</li>' +
-		'<li><b>Veltrix Resume</b>: resume builder in Next.js and TypeScript. ' + ext('https://resume.technobites.tech/', 'Live') + '</li>' +
+		'<li><b>SmartCity Analytics Platform</b>: AI-powered full-stack urban data analytics (Python, FastAPI, React, Scikit-learn). ' + ext('https://smart-city-analytics-platform.onrender.com/login', 'Live') + ' · ' + ext('https://github.com/aasimansari1/smart-city-analytics-platform', 'Code') + '</li>' +
+		'<li><b>Sales Forecasting System</b>: five ML models, anomaly detection, RFM segmentation (Python, FastAPI, React, XGBoost, Prophet, LSTM). ' + ext('https://salescast-ai.onrender.com/dashboard', 'Live') + ' · ' + ext('https://github.com/aasimansari1/Sales-Forecasting-System', 'Code') + '</li>' +
+		'<li><b>AI-Powered Job Salary Estimator</b>: ML salary prediction app (Python, Streamlit, XGBoost, LightGBM, CatBoost). ' + ext('https://ai-powered-job-salary-estimator-5xngxaqnvtahas44bsxbys.streamlit.app/', 'Live') + ' · ' + ext('https://github.com/aasimansari1/AI-Powered-Job-Salary-Estimator', 'Code') + '</li>' +
+		'<li><b>Veltrix Resume</b>: resume builder (Next.js 14, TypeScript, Tailwind CSS). ' + ext('https://resume.technobites.tech/', 'Live') + '</li>' +
 		'<li><b>Password Strength Checker</b> in Python. ' + ext('https://github.com/aasimansari1/Python-Project/blob/71014378bdfe414de7b8dba5925c83d3fe61a7db/Password.py', 'Code') + '</li>' +
 		'</ul>' +
-		'He has completed 25+ projects in total. More are on ' + ext(LINKS.github, 'GitHub') + '.';
+		'He has completed 25+ projects in total. See full details in the <a href="#project-section">Projects section</a>, or more on ' + ext(LINKS.github, 'GitHub') + '.';
 
 	/* ---------------------------------------------------------------
 	 * 2. TOPICS: keywords -> answer
@@ -119,7 +119,7 @@
 		{
 			id: 'about',
 			kw: [['about', 1], 'yourself', 'himself', 'introduce', 'introduction', 'intro', 'who is', 'bio', 'summary', 'overview', ['aasim', 1], 'kaun', 'tell me about aasim', 'about him', 'about you', 'background'],
-			a: '<b>Mohd Aasim Ansari</b> is a Data Scientist and final-year B.Tech Computer Science &amp; Engineering student at JNTUH, Hyderabad (graduating 2027).' +
+			a: '<b>Mohd Aasim Ansari</b> is a Data Scientist and final-year B.Tech Computer Science &amp; Engineering student at JNTUH, Hyderabad (graduating 2027). He describes himself as a <b>Problem Solver, Data Scientist and Critical Thinker</b>.' +
 				'<br><br>His focus is <b>Full Stack Data Science with Generative AI and Agentic AI</b>: Python, SQL, Machine Learning, LLMs, AI agents and Power BI. He has completed 25+ projects and loves solving business problems and uncovering hidden data stories.' +
 				'<br><br>He was born and brought up in Uttar Pradesh, India.'
 		},
@@ -181,18 +181,24 @@
 			id: 'p-smartcity',
 			kw: [['smart city', 5], ['smartcity', 5], ['traffic', 3], ['pollution', 3], ['urban', 3]],
 			a: '<b>SmartCity Analytics Platform</b>: an AI-powered full-stack platform that collects, analyzes and visualizes urban data: traffic congestion, air pollution, public transportation and energy consumption.<br><br>' +
+				'<b>Built with:</b> Python, FastAPI, React, Scikit-learn, Tailwind CSS, SQLite and Leaflet maps.<br>' +
+				'<b>Highlights:</b> live traffic, pollution, transport and energy dashboards; ML forecasts (traffic: Random Forest, R² 0.957; air quality: Gradient Boosting, R² 0.952); smart alerts, an AI chatbot, an admin panel and secure login.<br><br>' +
 				ext('https://smart-city-analytics-platform.onrender.com/login', 'Open live app') + ' · ' + ext('https://github.com/aasimansari1/smart-city-analytics-platform', 'View code')
 		},
 		{
 			id: 'p-sales',
 			kw: [['sales', 4], ['forecast', 3], ['salescast', 5], ['rfm', 4], ['inventory', 3], ['anomaly', 3]],
 			a: '<b>Sales Forecasting System</b>: an AI-powered full-stack sales forecasting platform with five ML models, interactive analytics, anomaly detection, inventory management and RFM customer segmentation.<br><br>' +
+				'<b>Built with:</b> Python, FastAPI, React, XGBoost, Prophet, LSTM, PostgreSQL and Docker.<br>' +
+				'<b>Highlights:</b> train and compare Linear Regression, XGBoost, ARIMA, Prophet or LSTM; seasonality and Isolation Forest anomaly detection; reorder points and safety stock; RFM segments; reports with RMSE, MAE, R² and MAPE; CSV/XLSX upload.<br><br>' +
 				ext('https://salescast-ai.onrender.com/dashboard', 'Open live app') + ' · ' + ext('https://github.com/aasimansari1/Sales-Forecasting-System', 'View code')
 		},
 		{
 			id: 'p-salary',
 			kw: [['salary estimator', 6], ['salary prediction', 6], ['job salary', 6], ['estimator', 4]],
 			a: '<b>AI-Powered Job Salary Estimator</b>: a data science application that predicts annual salaries with machine learning. No sign-up needed, predictions are instant.<br><br>' +
+				'<b>Built with:</b> Python, Streamlit, Scikit-learn, XGBoost, LightGBM, CatBoost and Plotly.<br>' +
+				'<b>Highlights:</b> predictions from 11 job factors with a salary range and confidence; five models compared (Ridge, Random Forest, XGBoost, LightGBM, CatBoost) with R², MAE, RMSE and 5-fold CV; career insights; PDF/CSV export.<br><br>' +
 				ext('https://ai-powered-job-salary-estimator-5xngxaqnvtahas44bsxbys.streamlit.app/', 'Open live app') + ' · ' + ext('https://github.com/aasimansari1/AI-Powered-Job-Salary-Estimator', 'View code')
 		},
 		{
@@ -204,7 +210,7 @@
 		{
 			id: 'p-password',
 			kw: [['password', 5]],
-			a: '<b>Password Strength Checker (Python)</b>: a Python application that assesses password strength based on length, uppercase and lowercase letters, digits and special characters.<br><br>' +
+			a: '<b>Password Strength Checker (Python)</b>: a Python application that assesses password strength based on length, uppercase and lowercase letters, digits and special characters.<br><b>Built with:</b> Python.<br><br>' +
 				ext('https://github.com/aasimansari1/Python-Project/blob/71014378bdfe414de7b8dba5925c83d3fe61a7db/Password.py', 'View code')
 		},
 		{
