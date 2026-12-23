@@ -1,0 +1,374 @@
+/* Projects section: cards with image, tech tags, description and buttons,
+   plus a "View Details" pop-up. Colors follow the site theme (js/site-theme.js). */
+
+.pj-grid {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 30px;
+}
+
+.pj-card {
+	flex: 0 1 calc((100% - 60px) / 3);
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	background: rgba(255, 255, 255, 0.035);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 24px;
+	overflow: hidden;
+	transition: border-color 0.3s, box-shadow 0.3s, translate 0.3s;
+}
+
+.pj-card:hover {
+	border-color: var(--st-accent, #ffbd39);
+	box-shadow: 0 0 30px -6px var(--st-accent, #ffbd39);
+	translate: 0 -5px;
+}
+
+.pj-img {
+	display: block;
+	position: relative;
+	height: 210px;
+	background-size: cover;
+	background-position: center top;
+	overflow: hidden;
+}
+
+.pj-img::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55));
+	transition: opacity 0.3s;
+}
+
+.pj-img span {
+	position: absolute;
+	inset: 0;
+	background-size: cover;
+	background-position: center top;
+	transition: transform 0.5s;
+}
+
+.pj-card:hover .pj-img span {
+	transform: scale(1.06);
+}
+
+.pj-body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	padding: 26px 28px 28px;
+}
+
+.pj-body h3 {
+	color: #fff;
+	font-size: 23px;
+	font-weight: 700;
+	line-height: 1.3;
+	margin: 0 0 16px;
+}
+
+.pj-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 18px;
+	padding: 0;
+	list-style: none;
+}
+
+.pj-tags li {
+	font-size: 13px;
+	line-height: 1;
+	color: var(--st-accent, #ffbd39);
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 999px;
+	padding: 8px 13px;
+}
+
+.pj-desc {
+	font-style: italic;
+	color: #a9a9a9;
+	font-size: 15px;
+	line-height: 1.7;
+	margin: 0 0 22px;
+	flex: 1;
+}
+
+.pj-btns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.pj-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-family: inherit;
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 1;
+	padding: 12px 20px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	background: rgba(255, 255, 255, 0.05);
+	color: #fff !important;
+	cursor: pointer;
+	transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.pj-btn:hover {
+	border-color: var(--st-accent, #ffbd39);
+	background: rgba(255, 255, 255, 0.1);
+	transform: translateY(-2px);
+}
+
+.pj-btn svg {
+	width: 16px;
+	height: 16px;
+	flex: none;
+}
+
+.pj-btn.pj-live {
+	background: var(--st-accent, #ffbd39);
+	background-image: linear-gradient(110deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 60%);
+	border-color: transparent;
+	color: #111 !important;
+}
+
+.pj-btn.pj-live:hover {
+	box-shadow: 0 8px 22px -8px var(--st-accent, #ffbd39);
+}
+
+.pj-btn:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.pj-details {
+	display: none;
+}
+
+/* "View Details" pop-up */
+.pj-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: rgba(0, 0, 0, 0.75);
+	backdrop-filter: blur(4px);
+}
+
+.pj-modal.pj-open {
+	display: flex;
+	animation: pj-fade 0.2s ease-out;
+}
+
+.pj-dialog {
+	position: relative;
+	width: 100%;
+	max-width: 760px;
+	max-height: calc(100vh - 40px);
+	overflow-y: auto;
+	background: #111;
+	border: 1px solid var(--st-accent, #ffbd39);
+	border-radius: 24px;
+	box-shadow: 0 0 40px -10px var(--st-accent, #ffbd39);
+	color: #bdbdbd;
+}
+
+.pj-dialog .pj-img {
+	height: 260px;
+}
+
+.pj-dialog-body {
+	padding: 28px 34px 32px;
+}
+
+.pj-dialog h3 {
+	color: #fff;
+	font-size: 27px;
+	font-weight: 700;
+	margin: 0 0 14px;
+}
+
+.pj-dialog h4 {
+	color: var(--st-accent, #ffbd39);
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	margin: 24px 0 10px;
+}
+
+.pj-dialog ul.pj-list {
+	margin: 0;
+	padding-left: 20px;
+}
+
+.pj-dialog ul.pj-list li {
+	margin-bottom: 7px;
+	line-height: 1.6;
+	font-size: 15px;
+}
+
+.pj-dialog ul.pj-list b {
+	color: #fff;
+	font-weight: 600;
+}
+
+.pj-dialog .pj-note {
+	font-size: 13.5px;
+	color: #8f8f8f;
+	margin: 18px 0 0;
+}
+
+.pj-dialog .pj-btns {
+	margin-top: 26px;
+}
+
+.pj-close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 2;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	border: 0;
+	background: rgba(0, 0, 0, 0.6);
+	color: #fff;
+	font-size: 26px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.pj-close:hover {
+	background: var(--st-accent, #ffbd39);
+	color: #111;
+}
+
+@keyframes pj-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@media (max-width: 1199.98px) {
+	.pj-card {
+		flex-basis: calc((100% - 30px) / 2);
+	}
+}
+
+@media (max-width: 767.98px) {
+	.pj-card {
+		flex-basis: 100%;
+	}
+	.pj-body {
+		padding: 22px 20px 24px;
+	}
+	.pj-dialog-body {
+		padding: 22px 20px 26px;
+	}
+	.pj-dialog .pj-img {
+		height: 180px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pj-card,
+	.pj-img span,
+	.pj-btn {
+		transition: none;
+	}
+	.pj-card:hover {
+		translate: none;
+	}
+	.pj-card:hover .pj-img span {
+		transform: none;
+	}
+	.pj-modal.pj-open {
+		animation: none;
+	}
+}
+
+/* Clickable technology tags: clicking one shows only the projects that use it
+   (set up by js/projects.js, which turns each tag into a button). */
+.pj-tag {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+}
+
+.pj-tags li:has(.pj-tag) {
+	padding: 0;
+	transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.pj-tags li .pj-tag {
+	display: block;
+	padding: 8px 13px;
+	border-radius: 999px;
+}
+
+.pj-tags li:has(.pj-tag):hover {
+	border-color: var(--st-accent, #ffbd39);
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.pj-tags li.pj-tag-on {
+	background: var(--st-accent, #ffbd39);
+	border-color: var(--st-accent, #ffbd39);
+	color: #111;
+}
+
+.pj-tags li.pj-tag-on:hover {
+	background: var(--st-accent, #ffbd39);
+}
+
+.pj-tag:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.pj-filter {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: -20px 0 30px;
+	color: #bdbdbd;
+	font-size: 15px;
+	text-align: center;
+}
+
+.pj-filter.pj-filter-on {
+	display: flex;
+}
+
+.pj-filter b {
+	color: var(--st-accent, #ffbd39);
+}
+
+.pj-filter .pj-btn {
+	padding: 9px 16px;
+	font-size: 13.5px;
+}
+
+.pj-card.pj-hide {
+	display: none;
+}

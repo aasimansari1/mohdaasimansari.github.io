@@ -1,0 +1,78 @@
+/* Glowing card style used across the site (same look as the Skills & Expertise cards).
+   Colors follow the site theme (js/site-theme.js); without it they use the original yellow.
+   Selectors start with "body" so they win over the theme's solid section colors.
+   The hover lift uses the "translate" property, so it also works on boxes that
+   have the site's fade-in animation (which controls "transform"). */
+
+/* No sideways scrolling: some sections were a few pixels wider than the window. */
+body {
+	overflow-x: hidden;
+}
+
+body .resume-wrap,
+body .blog-entry,
+body .ftco-counter .block-18,
+body .contact-section .box,
+body .cf-card {
+	background: rgba(255, 255, 255, 0.035);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 24px;
+	transition: border-color 0.3s, box-shadow 0.3s, translate 0.3s;
+}
+
+body .resume-wrap:hover,
+body .blog-entry:hover,
+body .ftco-counter .block-18:hover,
+body .contact-section .box:hover,
+body .cf-card:hover,
+body .cf-card:focus-within {
+	border-color: var(--st-accent, #ffbd39);
+	box-shadow: 0 0 28px -6px var(--st-accent, #ffbd39);
+}
+
+body .resume-wrap:hover,
+body .blog-entry:hover,
+body .ftco-counter .block-18:hover,
+body .contact-section .box:hover {
+	translate: 0 -4px;
+}
+
+/* Resume (experience and education) */
+body .resume-wrap {
+	padding: 32px;
+}
+
+/* Projects: the image sits inside the card with rounded corners */
+body .blog-entry {
+	width: 100%;
+	padding: 14px 14px 8px;
+}
+
+body .blog-entry .block-20 {
+	border-radius: 16px;
+}
+
+body .blog-entry .text {
+	padding: 0 8px;
+}
+
+/* Contact info boxes */
+body .contact-section .box {
+	padding: 30px 20px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body .resume-wrap,
+	body .blog-entry,
+	body .ftco-counter .block-18,
+	body .contact-section .box,
+	body .cf-card {
+		transition: none;
+	}
+	body .resume-wrap:hover,
+	body .blog-entry:hover,
+	body .ftco-counter .block-18:hover,
+	body .contact-section .box:hover {
+		translate: none;
+	}
+}
