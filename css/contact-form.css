@@ -288,3 +288,17 @@ textarea.cf-input {
 		animation: none;
 	}
 }
+
+/* Kaggle logo in the "Find me on" links (the icon font has no Kaggle icon) */
+.ftco-footer-social li a .icon-kaggle {
+	display: block;
+	width: 24px;
+	height: 24px;
+	line-height: 0;
+}
+
+.ftco-footer-social li a .icon-kaggle svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}

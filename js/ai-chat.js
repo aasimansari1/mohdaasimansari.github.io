@@ -27,8 +27,7 @@
 		github: 'https://github.com/aasimansari1',
 		email: 'mohdaasimansari2003@gmail.com',
 		resume: 'https://drive.google.com/file/d/1CXeIItRgvHFIfUGGA6rgYvLSLp67H2Pr/view?usp=drivesdk',
-		form: 'https://docs.google.com/forms/d/e/1FAIpQLSdRZIKOiQolFFuvJreTZFo48meLDqGr26shrXnLB2lXR3LEmw/viewform?usp=dialog',
-		instagram: 'https://www.instagram.com/aasimriyaz.1'
+		kaggle: 'https://www.kaggle.com/aasim2003'
 	};
 
 	function ext(url, text) {
@@ -226,17 +225,16 @@
 				'<li>Email: ' + MAIL + '</li>' +
 				'<li>' + ext(LINKS.linkedin, 'LinkedIn') + '</li>' +
 				'<li><a href="#get-in-touch">Send a message with the form on this page</a></li>' +
-				'<li>' + ext(LINKS.form, 'Send a question (form)') + '</li>' +
 				'</ul>'
 		},
 		{
 			id: 'social',
-			kw: ['linkedin', 'github', 'instagram', 'facebook', 'social', 'socials', 'profile link', 'profiles', 'repo', 'repos', 'repository', 'repositories', 'contributions'],
+			kw: ['linkedin', 'github', 'kaggle', 'social', 'socials', 'profile link', 'profiles', 'repo', 'repos', 'repository', 'repositories', 'contributions'],
 			a: 'Find Aasim online:' +
 				'<ul>' +
 				'<li>' + ext(LINKS.linkedin, 'LinkedIn') + '</li>' +
 				'<li>' + ext(LINKS.github, 'GitHub') + ' (4,300+ contributions)</li>' +
-				'<li>' + ext(LINKS.instagram, 'Instagram') + '</li>' +
+				'<li>' + ext(LINKS.kaggle, 'Kaggle') + '</li>' +
 				'</ul>'
 		},
 		{
@@ -303,7 +301,6 @@
 		'<a href="mailto:' + LINKS.email + '?subject=' + HIRE_SUBJECT + '">✉️ Email Aasim</a>' +
 		'<a href="' + LINKS.linkedin + '" target="_blank" rel="noopener">in LinkedIn</a>' +
 		'<a href="' + LINKS.resume + '" target="_blank" rel="noopener">📄 Resume</a>' +
-		'<a href="' + LINKS.form + '" target="_blank" rel="noopener">📝 Contact form</a>' +
 		'</div>';
 
 	/* ---------------------------------------------------------------
