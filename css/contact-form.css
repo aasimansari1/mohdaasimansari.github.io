@@ -1,0 +1,290 @@
+/* "Get In Touch" contact form. Colors follow the site theme (js/site-theme.js). */
+
+.cf-section {
+	width: 100%;
+	padding: 3em 15px 1em;
+}
+
+.cf-head {
+	text-align: center;
+	margin-bottom: 2.2em;
+}
+
+.cf-head h2 {
+	color: #fff;
+	font-size: 40px;
+	font-weight: 800;
+	margin-bottom: 0.4em;
+}
+
+.cf-head h2 span {
+	color: var(--st-accent, #ffbd39);
+}
+
+.cf-head p {
+	font-size: 17px;
+	margin: 0;
+}
+
+.cf-card {
+	max-width: 860px;
+	margin: 0 auto;
+	background: rgba(255, 255, 255, 0.035);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 26px;
+	padding: 42px 44px 40px;
+}
+
+.cf-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 22px;
+}
+
+.cf-field {
+	margin-bottom: 24px;
+}
+
+.cf-field label {
+	display: block;
+	color: #fff;
+	font-size: 15.5px;
+	font-weight: 600;
+	margin-bottom: 10px;
+}
+
+.cf-field label i {
+	color: var(--st-accent, #ffbd39);
+	font-style: normal;
+}
+
+.cf-input {
+	display: block;
+	width: 100%;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 14px;
+	color: #fff;
+	font-size: 15.5px;
+	font-family: inherit;
+	padding: 16px 20px;
+	outline: none;
+	transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.cf-input::placeholder {
+	color: #777;
+}
+
+.cf-input:focus {
+	border-color: var(--st-accent, #ffbd39);
+	background: rgba(255, 255, 255, 0.06);
+	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06), 0 0 18px -6px var(--st-accent, #ffbd39);
+}
+
+.cf-input.cf-bad {
+	border-color: #ff6b6b;
+}
+
+textarea.cf-input {
+	min-height: 190px;
+	resize: vertical;
+	line-height: 1.6;
+}
+
+.cf-meta {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 7px;
+	font-size: 12.5px;
+	min-height: 18px;
+}
+
+.cf-error {
+	color: #ff8a8a;
+}
+
+.cf-count {
+	color: #777;
+	margin-left: auto;
+}
+
+/* Spam trap: hidden from people, filled in by bots */
+.cf-trap {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.cf-send {
+	width: 100%;
+	border: 0;
+	border-radius: 16px;
+	padding: 19px 24px;
+	font-size: 19px;
+	font-weight: 700;
+	font-family: inherit;
+	color: #111;
+	background: var(--st-accent, #ffbd39);
+	background-image: linear-gradient(110deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 55%);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.cf-send:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 30px -10px var(--st-accent, #ffbd39);
+}
+
+.cf-send:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+
+.cf-send svg {
+	width: 22px;
+	height: 22px;
+}
+
+.cf-send[disabled] {
+	opacity: 0.7;
+	cursor: wait;
+	transform: none;
+}
+
+.cf-spin {
+	width: 20px;
+	height: 20px;
+	border: 3px solid rgba(0, 0, 0, 0.25);
+	border-top-color: #111;
+	border-radius: 50%;
+	animation: cf-spin 0.8s linear infinite;
+}
+
+@keyframes cf-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.cf-status {
+	margin-top: 18px;
+	border-radius: 14px;
+	padding: 14px 18px;
+	font-size: 15px;
+	display: none;
+}
+
+.cf-status.cf-show {
+	display: block;
+}
+
+.cf-status.cf-fail {
+	background: rgba(255, 107, 107, 0.1);
+	border: 1px solid rgba(255, 107, 107, 0.4);
+	color: #ffb3b3;
+}
+
+.cf-status a {
+	color: #fff;
+	text-decoration: underline;
+}
+
+/* Success panel shown after sending */
+.cf-done {
+	display: none;
+	text-align: center;
+	padding: 30px 10px 14px;
+}
+
+.cf-done.cf-show {
+	display: block;
+	animation: cf-pop 0.35s ease-out;
+}
+
+.cf-done .cf-tick {
+	width: 76px;
+	height: 76px;
+	margin: 0 auto 18px;
+	border-radius: 50%;
+	background: var(--st-accent, #ffbd39);
+	color: #111;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.cf-done .cf-tick svg {
+	width: 38px;
+	height: 38px;
+}
+
+.cf-done h3 {
+	color: #fff;
+	font-size: 28px;
+	font-weight: 700;
+	margin-bottom: 8px;
+}
+
+.cf-done p {
+	font-size: 16px;
+	margin-bottom: 22px;
+}
+
+.cf-again {
+	background: transparent;
+	border: 1px solid var(--st-accent, #ffbd39);
+	color: var(--st-accent, #ffbd39);
+	border-radius: 12px;
+	padding: 10px 22px;
+	font-size: 15px;
+	font-family: inherit;
+	cursor: pointer;
+}
+
+.cf-again:hover {
+	background: var(--st-accent, #ffbd39);
+	color: #111;
+}
+
+@keyframes cf-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.cf-row {
+		grid-template-columns: 1fr;
+	}
+	.cf-card {
+		padding: 28px 20px 26px;
+		border-radius: 20px;
+	}
+	.cf-head h2 {
+		font-size: 30px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cf-send,
+	.cf-input {
+		transition: none;
+	}
+	.cf-done.cf-show,
+	.cf-spin {
+		animation: none;
+	}
+}

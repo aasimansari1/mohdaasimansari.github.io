@@ -225,6 +225,7 @@
 				'<ul>' +
 				'<li>Email: ' + MAIL + '</li>' +
 				'<li>' + ext(LINKS.linkedin, 'LinkedIn') + '</li>' +
+				'<li><a href="#get-in-touch">Send a message with the form on this page</a></li>' +
 				'<li>' + ext(LINKS.form, 'Send a question (form)') + '</li>' +
 				'</ul>'
 		},
@@ -298,6 +299,7 @@
 		'<b>💼 Hire Aasim</b><br>Data Scientist with hands-on Python, SQL, Machine Learning, Power BI and Generative AI. ' +
 		'He builds and deploys complete AI products, and is open to Data Scientist, Data Analyst, ML Engineer, AI Engineer and Generative AI roles.' +
 		'<div class="aac-btns">' +
+		'<a href="#get-in-touch">💬 Send a message</a>' +
 		'<a href="mailto:' + LINKS.email + '?subject=' + HIRE_SUBJECT + '">✉️ Email Aasim</a>' +
 		'<a href="' + LINKS.linkedin + '" target="_blank" rel="noopener">in LinkedIn</a>' +
 		'<a href="' + LINKS.resume + '" target="_blank" rel="noopener">📄 Resume</a>' +
@@ -865,6 +867,9 @@
 
 		// Buttons inside messages (follow-ups, interests).
 		log.addEventListener('click', function (e) {
+			// A link to a section of this page (e.g. the contact form): close the chat on small screens so the section is visible.
+			var link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+			if (link && window.innerWidth <= 480) { shut(); return; }
 			var t = e.target.closest ? e.target.closest('[data-ask],[data-act]') : null;
 			if (!t || !log.contains(t)) return;
 			if (t.getAttribute('data-act')) action(t.getAttribute('data-act'), t.textContent);

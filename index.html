@@ -23,6 +23,7 @@
 	<link rel="stylesheet" href="css/icomoon.css">
 	<link rel="stylesheet" href="css/style.css">
 	<link rel="stylesheet" href="css/skills.css">
+	<link rel="stylesheet" href="css/contact-form.css">
 
 
 
@@ -681,6 +682,53 @@ interactive analytics, anomaly detection, inventory management, and RFM customer
 					</div>
 				</div>
 
+
+				<!-- Get In Touch: contact form (js/contact-form.js, css/contact-form.css) -->
+				<div class="cf-section" id="get-in-touch">
+					<div class="cf-head">
+						<h2>Get In <span>Touch</span></h2>
+						<p>Have a project in mind, a job opportunity, or a question? Drop me a message!</p>
+					</div>
+					<div class="cf-card">
+						<form id="contact-form" novalidate>
+							<div class="cf-row">
+								<div class="cf-field">
+									<label for="cf-name">Full Name <i>*</i></label>
+									<input class="cf-input" id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="100" required>
+									<div class="cf-meta"><span class="cf-error" aria-live="polite"></span></div>
+								</div>
+								<div class="cf-field">
+									<label for="cf-email">Email Address <i>*</i></label>
+									<input class="cf-input" id="cf-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="150" required>
+									<div class="cf-meta"><span class="cf-error" aria-live="polite"></span></div>
+								</div>
+							</div>
+							<div class="cf-field">
+								<label for="cf-subject">Subject <i>*</i></label>
+								<input class="cf-input" id="cf-subject" name="subject" type="text" placeholder="Job opportunity, project, collaboration..." maxlength="150" required>
+								<div class="cf-meta"><span class="cf-error" aria-live="polite"></span></div>
+							</div>
+							<div class="cf-field">
+								<label for="cf-message">Message <i>*</i></label>
+								<textarea class="cf-input" id="cf-message" name="message" placeholder="Write your message here..." required></textarea>
+								<div class="cf-meta"><span class="cf-error" aria-live="polite"></span><span class="cf-count" aria-hidden="true"></span></div>
+							</div>
+							<div class="cf-trap" aria-hidden="true">
+								<label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+							</div>
+							<button type="submit" class="cf-send">Send Message
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+							</button>
+							<div class="cf-status" role="alert"></div>
+						</form>
+						<div class="cf-done" aria-live="polite">
+							<div class="cf-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+							<h3>Thank you<span class="cf-who"></span>!</h3>
+							<p>Your message has been sent. I'll get back to you as soon as possible.</p>
+							<button type="button" class="cf-again">Send another message</button>
+						</div>
+					</div>
+				</div>
 				<div class="container">
 					<br>
 					<br>
@@ -754,6 +802,7 @@ interactive analytics, anomaly detection, inventory management, and RFM customer
 	<script src="js/main.js"></script>
 
 	<!-- AI chat assistant -->
+	<script src="js/contact-form.js"></script>
 	<script src="js/ai-chat.js"></script>
 
 </body>
