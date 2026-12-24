@@ -536,6 +536,13 @@
 						</div>
 						<div class="pj-details">
 							<p>A city analytics platform with live dashboards, maps and machine learning forecasts, plus an AI assistant that answers questions from the live data.</p>
+							<h4>Case study</h4>
+							<div class="pj-case">
+								<div class="pj-step"><span>Problem</span><p>City data on traffic, air quality, public transport and energy usually sits in separate systems, so it is hard to see what is happening across the city or to plan ahead.</p></div>
+								<div class="pj-step"><span>Approach</span><p>Built one platform that brings the four areas together: a FastAPI back end with SQLite, React and Tailwind dashboards with Leaflet maps, and machine learning models trained on 30 days of historical city data (7,200+ records per module). Added smart alerts and an AI chatbot that answers from the live data.</p></div>
+								<div class="pj-step"><span>Result</span><p>A live, deployed platform with secure login. Traffic congestion is forecast with Random Forest at <b>R² 0.957</b>, and air quality (AQI) with Gradient Boosting at <b>R² 0.952</b>.</p></div>
+								<div class="pj-step"><span>What I learned</span><p>How to take models beyond a notebook: serving predictions through an API, showing them in a real interface on maps and charts, and keeping several data modules consistent in one product.</p></div>
+							</div>
 							<h4>Key features</h4>
 							<ul class="pj-list">
 								<li><b>Traffic analytics:</b> live zone monitoring, congestion heatmaps, peak-hour analysis and incident tracking.</li>
@@ -568,6 +575,13 @@
 						</div>
 						<div class="pj-details">
 							<p>SalesCast AI turns uploaded sales data into forecasts, insights and stock recommendations.</p>
+							<h4>Case study</h4>
+							<div class="pj-case">
+								<div class="pj-step"><span>Problem</span><p>Businesses need to know future demand to stock the right amount and to spot unusual sales early, but raw sales spreadsheets don't answer those questions.</p></div>
+								<div class="pj-step"><span>Approach</span><p>Built a platform that accepts a CSV or Excel upload and detects the columns automatically. It trains five forecasting models (Linear Regression, XGBoost, ARIMA, Prophet and LSTM) as background jobs and compares them, finds anomalies with Isolation Forest and segments customers with RFM analysis. Built with FastAPI, React and PostgreSQL, packaged with Docker.</p></div>
+								<div class="pj-step"><span>Result</span><p>One dashboard that turns uploaded sales data into forecasts, safety stock and reorder points, and customer segments, with RMSE, MAE, R² and MAPE shown side by side to pick the best model.</p></div>
+								<div class="pj-step"><span>What I learned</span><p>Different models win on different data, so comparing them on the same metrics matters more than picking one in advance. Long training runs belong in background jobs so the app stays responsive.</p></div>
+							</div>
 							<h4>Key features</h4>
 							<ul class="pj-list">
 								<li><b>Dashboard:</b> revenue, profit, orders, average order value, monthly trends, category and regional breakdowns.</li>
@@ -658,6 +672,24 @@
 					</div>
 				</article>
 
+			</div>
+
+			<!-- Live GitHub stats (css/projects.css, js/gh-stats.js). Numbers here are the fallback if GitHub can't be reached. -->
+			<div class="gh-stats" id="gh-stats">
+				<div class="gh-head">
+					<h3>On GitHub &amp; Kaggle</h3>
+					<p>Live from my public profile</p>
+				</div>
+				<div class="gh-nums">
+					<div class="gh-num"><strong data-gh="public_repos">55</strong><span>Public repositories</span></div>
+					<div class="gh-num"><strong data-gh="stars">534</strong><span>Stars earned</span></div>
+					<div class="gh-num"><strong data-gh="followers">2,152</strong><span>Followers</span></div>
+					<div class="gh-num"><strong data-gh="since">2024</strong><span>On GitHub since</span></div>
+				</div>
+				<div class="gh-btns">
+					<a class="pj-btn pj-live" href="https://github.com/aasimansari1" target="_blank" rel="noopener">GitHub profile</a>
+					<a class="pj-btn" href="https://www.kaggle.com/aasim2003" target="_blank" rel="noopener">Kaggle profile</a>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -867,6 +899,7 @@
 	<!-- AI chat assistant -->
 	<script src="js/lazy-bg.js"></script>
 	<script src="js/projects.js"></script>
+	<script src="js/gh-stats.js"></script>
 	<script src="js/lowpoly.js"></script>
 	<script src="js/contact-form.js"></script>
 	<script src="js/ai-chat.js"></script>
