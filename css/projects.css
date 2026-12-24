@@ -302,7 +302,7 @@
 	}
 }
 
-/* Clickable technology tags: clicking one shows only the projects that use it
+/* Clickable technology tags: clicking one lights it up (click again to turn it off)
    (set up by js/projects.js, which turns each tag into a button). */
 .pj-tag {
 	font: inherit;
@@ -342,33 +342,4 @@
 .pj-tag:focus-visible {
 	outline: 2px solid #fff;
 	outline-offset: 2px;
-}
-
-.pj-filter {
-	display: none;
-	align-items: center;
-	justify-content: center;
-	flex-wrap: wrap;
-	gap: 12px;
-	margin: -20px 0 30px;
-	color: #bdbdbd;
-	font-size: 15px;
-	text-align: center;
-}
-
-.pj-filter.pj-filter-on {
-	display: flex;
-}
-
-.pj-filter b {
-	color: var(--st-accent, #ffbd39);
-}
-
-.pj-filter .pj-btn {
-	padding: 9px 16px;
-	font-size: 13.5px;
-}
-
-.pj-card.pj-hide {
-	display: none;
 }

@@ -1,0 +1,79 @@
+/* Low-poly 3D scene in the About section (drawn by js/lowpoly.js). */
+.lp-scene {
+	position: relative;
+	height: 360px;
+	margin-top: 28px;
+	border-radius: 24px;
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	background:
+		radial-gradient(ellipse at 50% 38%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 62%),
+		rgba(255, 255, 255, 0.025);
+	transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.lp-scene:hover {
+	border-color: var(--st-accent, #ffbd39);
+	box-shadow: 0 0 28px -6px var(--st-accent, #ffbd39);
+}
+
+.lp-scene canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.lp-caption {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 14px;
+	margin: 0;
+	text-align: center;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.75);
+	pointer-events: none;
+}
+
+.lp-caption span {
+	color: var(--st-accent, #ffbd39);
+	margin: 0 6px;
+}
+
+@media (max-width: 767.98px) {
+	.lp-scene {
+		height: 290px;
+	}
+	.lp-caption {
+		font-size: 11px;
+		letter-spacing: 0.08em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lp-scene {
+		transition: none;
+	}
+}
+
+/* Full-width version under the About columns */
+.lp-scene.lp-wide {
+	height: 440px;
+	margin-top: 10px;
+	margin-bottom: 20px;
+}
+
+@media (max-width: 991.98px) {
+	.lp-scene.lp-wide {
+		height: 380px;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.lp-scene.lp-wide {
+		height: 300px;
+	}
+}
