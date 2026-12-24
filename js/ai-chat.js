@@ -271,6 +271,20 @@
 			a: 'Outside work, Aasim enjoys simulation games (Microsoft Flight Simulator X, Euro Truck Simulator 2, Tower 3D Pro), reading articles, traveling, and binge-watching series. His interests: coding, reading and traveling.'
 		},
 		{
+			id: 'site',
+			kw: [['3d scene', 6], ['3d animation', 6], ['3d', 3], ['low poly', 6], ['lowpoly', 6], ['animation', 3], ['island', 4], ['islands', 4], ['crystal', 4],
+				['this website', 4], ['this site', 4], ['portfolio website', 4], ['website features', 5], ['site features', 5], ['who made this site', 5], ['how was this site', 5], ['themes', 3], ['color theme', 4]],
+			a: 'The 3D scene in the <a href="#about-section">About section</a> is a <b>low-poly illustration of Aasim\'s field</b>: Data &rarr; Insights &rarr; Intelligence.' +
+				'<ul>' +
+				'<li><b>SQL island</b> (left): a stacked database, where the data comes from.</li>' +
+				'<li><b>Main island</b>: a live 3D bar chart with a trend line (insights), and above it a faceted <b>AI crystal</b> orbited by ML, AI and Data.</li>' +
+				'<li><b>Neural Net island</b> (right): a small neural network (intelligence).</li>' +
+				'</ul>' +
+				'Dots of data flow between the islands. On phones only the main island is shown. It follows the site\'s color theme and tilts toward your mouse.' +
+				'<br><br>The portfolio also has 5 color themes and animated backgrounds (the 🎨 button, bottom left), <a href="#skills-section">Skills &amp; Expertise</a> cards, ' +
+				'<a href="#project-section">project cards</a> with View Details, a <a href="#get-in-touch">contact form</a>, and this AI assistant.'
+		},
+		{
 			id: 'languages',
 			kw: ['language', 'languages', 'speak', 'speaks', 'english', 'hindi', 'bhasha'],
 			a: 'Aasim speaks <b>English</b> and <b>Hindi</b>. His main programming languages are Python and SQL.'
@@ -598,6 +612,7 @@
 		roles: ['skills', 'hire'],
 		stats: ['projects', 'skills'],
 		hobbies: ['about', 'projects'],
+		site: ['skills', 'projects'],
 		greeting: ['about', 'projects', 'hire']
 	};
 	var FOLLOW_CHIPS = {
