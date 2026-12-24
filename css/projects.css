@@ -343,3 +343,93 @@
 	outline: 2px solid #fff;
 	outline-offset: 2px;
 }
+
+/* Case study steps in the View Details pop-up */
+.pj-case {
+	display: grid;
+	gap: 10px;
+}
+.pj-case .pj-step {
+	border-left: 3px solid var(--st-accent, #ffbd39);
+	background: rgba(255, 255, 255, 0.04);
+	border-radius: 0 8px 8px 0;
+	padding: 10px 14px;
+}
+.pj-case .pj-step span {
+	display: block;
+	color: #fff;
+	font-weight: 700;
+	font-size: 14px;
+	margin-bottom: 3px;
+}
+.pj-case .pj-step p {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.6;
+}
+.pj-case .pj-step b {
+	color: #fff;
+	font-weight: 600;
+}
+
+/* Live GitHub stats strip under the project cards */
+.gh-stats {
+	margin-top: 50px;
+	padding: 30px;
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	text-align: center;
+	transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.gh-stats:hover {
+	border-color: var(--st-accent, #ffbd39);
+	box-shadow: 0 0 28px rgba(255, 189, 57, 0.15);
+}
+.gh-head h3 {
+	color: #fff;
+	font-size: 24px;
+	font-weight: 700;
+	margin: 0 0 4px;
+}
+.gh-head p {
+	margin: 0 0 22px;
+	font-size: 14px;
+	color: #8f8f8f;
+}
+.gh-nums {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 14px;
+}
+.gh-num {
+	padding: 16px 10px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.04);
+}
+.gh-num strong {
+	display: block;
+	color: var(--st-accent, #ffbd39);
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+.gh-num span {
+	font-size: 13.5px;
+	color: #bbb;
+}
+.gh-btns {
+	margin-top: 22px;
+	display: flex;
+	gap: 12px;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+@media (max-width: 767.98px) {
+	.gh-nums {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.gh-stats {
+		padding: 22px 16px;
+	}
+}
