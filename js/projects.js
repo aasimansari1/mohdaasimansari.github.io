@@ -34,6 +34,12 @@
 			card.querySelector('.pj-details').innerHTML +
 			'</div>';
 		content.querySelector('#pj-dialog-title').textContent = title;
+		// A picture that has not loaded yet (see js/lazy-bg.js) loads now.
+		var pending = content.querySelectorAll('[data-bg]');
+		for (var pb = 0; pb < pending.length; pb++) {
+			pending[pb].style.backgroundImage = 'url("' + pending[pb].getAttribute('data-bg') + '")';
+			pending[pb].removeAttribute('data-bg');
+		}
 		content.querySelector('.pj-dialog-body').appendChild(btns);
 
 		lastButton = button;
