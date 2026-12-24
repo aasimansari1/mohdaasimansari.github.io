@@ -79,6 +79,18 @@
 			'Yes. NLP is part of Aasim\'s skill set, along with LLMs, RAG and AI agents (LangChain, LangGraph, LlamaIndex, Hugging Face).']
 	];
 
+	// GitHub numbers: the live ones the stats strip shows (js/gh-stats.js), or recent ones.
+	function ghStats() {
+		var d = { public_repos: 55, stars: 534, followers: 2152 };
+		try {
+			var saved = JSON.parse(sessionStorage.getItem('gh-stats-aasimansari1') || 'null');
+			if (saved) d = saved;
+		} catch (e) {}
+		return d.public_repos.toLocaleString('en-US') + ' public repositories, ' +
+			d.stars.toLocaleString('en-US') + ' stars, ' +
+			d.followers.toLocaleString('en-US') + ' followers';
+	}
+
 	var PROJECTS_HTML =
 		'Here are Aasim\'s featured projects:' +
 		'<ul>' +
@@ -183,6 +195,7 @@
 			a: '<b>SmartCity Analytics Platform</b>: an AI-powered full-stack platform that collects, analyzes and visualizes urban data: traffic congestion, air pollution, public transportation and energy consumption.<br><br>' +
 				'<b>Built with:</b> Python, FastAPI, React, Scikit-learn, Tailwind CSS, SQLite and Leaflet maps.<br>' +
 				'<b>Highlights:</b> live traffic, pollution, transport and energy dashboards; ML forecasts (traffic: Random Forest, R² 0.957; air quality: Gradient Boosting, R² 0.952); smart alerts, an AI chatbot, an admin panel and secure login.<br><br>' +
+				'<b>Case study:</b> city data on traffic, air, transport and energy usually sits in separate systems, so he built one platform that brings it together, with models trained on 30 days of city data (7,200+ records per module). The result is a live platform with forecasts at R² 0.957 (traffic) and 0.952 (air quality). It taught him how to take models beyond a notebook: serving them through an API and showing them on maps and charts.<br><br>' +
 				ext('https://smart-city-analytics-platform.onrender.com/login', 'Open live app') + ' · ' + ext('https://github.com/aasimansari1/smart-city-analytics-platform', 'View code')
 		},
 		{
@@ -191,6 +204,7 @@
 			a: '<b>Sales Forecasting System</b>: an AI-powered full-stack sales forecasting platform with five ML models, interactive analytics, anomaly detection, inventory management and RFM customer segmentation.<br><br>' +
 				'<b>Built with:</b> Python, FastAPI, React, XGBoost, Prophet, LSTM, PostgreSQL and Docker.<br>' +
 				'<b>Highlights:</b> train and compare Linear Regression, XGBoost, ARIMA, Prophet or LSTM; seasonality and Isolation Forest anomaly detection; reorder points and safety stock; RFM segments; reports with RMSE, MAE, R² and MAPE; CSV/XLSX upload.<br><br>' +
+				'<b>Case study:</b> businesses need to forecast demand and spot unusual sales, which raw spreadsheets can\'t do. The platform turns an uploaded file into forecasts, safety stock, reorder points and customer segments, comparing five models on the same metrics. The lesson: different models win on different data, so compare them instead of picking one in advance.<br><br>' +
 				ext('https://salescast-ai.onrender.com/dashboard', 'Open live app') + ' · ' + ext('https://github.com/aasimansari1/Sales-Forecasting-System', 'View code')
 		},
 		{
@@ -235,13 +249,15 @@
 		},
 		{
 			id: 'social',
-			kw: ['linkedin', 'github', 'kaggle', 'social', 'socials', 'profile link', 'profiles', 'repo', 'repos', 'repository', 'repositories', 'contributions'],
-			a: 'Find Aasim online:' +
-				'<ul>' +
-				'<li>' + ext(LINKS.linkedin, 'LinkedIn') + '</li>' +
-				'<li>' + ext(LINKS.github, 'GitHub') + ' (4,300+ contributions)</li>' +
-				'<li>' + ext(LINKS.kaggle, 'Kaggle') + '</li>' +
-				'</ul>'
+			kw: ['linkedin', 'github', 'kaggle', 'social', 'socials', 'profile link', 'profiles', 'repo', 'repos', 'repository', 'repositories', 'contributions', 'stars', 'followers', 'github stats'],
+			a: function () {
+				return 'Find Aasim online:' +
+					'<ul>' +
+					'<li>' + ext(LINKS.linkedin, 'LinkedIn') + '</li>' +
+					'<li>' + ext(LINKS.github, 'GitHub') + ': ' + ghStats() + ', 4,300+ contributions</li>' +
+					'<li>' + ext(LINKS.kaggle, 'Kaggle') + '</li>' +
+					'</ul>';
+			}
 		},
 		{
 			id: 'resume',
@@ -292,13 +308,16 @@
 		{
 			id: 'stats',
 			kw: ['certification', 'certifications', 'certificate', 'certificates', 'certified', 'achievement', 'achievements', 'awards', 'how many projects', 'numbers', 'courses'],
-			a: 'Aasim\'s numbers so far:' +
-				'<ul>' +
-				'<li>25+ projects completed</li>' +
-				'<li>20 certifications</li>' +
-				'<li>30 achievements</li>' +
-				'<li>4,300+ GitHub contributions</li>' +
-				'</ul>'
+			a: function () {
+				return 'Aasim\'s numbers so far:' +
+					'<ul>' +
+					'<li>25+ projects completed</li>' +
+					'<li>20 certifications</li>' +
+					'<li>30 achievements</li>' +
+					'<li>4,300+ GitHub contributions</li>' +
+					'<li>On GitHub: ' + ghStats() + '</li>' +
+					'</ul>';
+			}
 		},
 		{
 			id: 'motivation',
