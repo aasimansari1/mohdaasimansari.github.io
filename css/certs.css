@@ -1,0 +1,157 @@
+/* Certifications section: cards in the same style as the Skills cards.
+   Colors follow the site theme (js/site-theme.js). */
+
+.ct-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 28px;
+	padding-bottom: 2em;
+}
+
+.ct-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	background: rgba(255, 255, 255, 0.035);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 24px;
+	padding: 26px 26px 24px;
+	transition: border-color 0.3s, box-shadow 0.3s, translate 0.3s;
+}
+
+.ct-card:hover {
+	border-color: var(--st-accent, #ffbd39);
+	box-shadow: 0 0 28px -6px var(--st-accent, #ffbd39);
+	translate: 0 -4px;
+}
+
+.ct-top {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.ct-logo {
+	width: 48px;
+	height: 48px;
+	flex: none;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.ct-logo svg,
+.ct-logo img {
+	width: 26px;
+	height: 26px;
+}
+
+.ct-mono {
+	background: var(--c);
+	border-color: transparent;
+	color: #fff;
+	font-weight: 700;
+	font-size: 17px;
+}
+
+.ct-issuer {
+	color: #bbb;
+	font-size: 14.5px;
+	font-weight: 500;
+}
+
+.ct-card h3 {
+	color: #fff;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.35;
+	margin: 0 0 6px;
+}
+
+.ct-meta {
+	color: var(--st-accent, #ffbd39);
+	font-size: 14px;
+	font-weight: 500;
+	margin: 0 0 14px;
+}
+
+.ct-skills {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 14px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.ct-skills li {
+	font-size: 12.5px;
+	color: #ddd;
+	padding: 4px 11px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ct-id {
+	font-size: 13px;
+	color: #8f8f8f;
+	margin: 0 0 16px;
+	word-break: break-all;
+}
+
+.ct-card .pj-btn {
+	margin-top: auto;
+}
+
+@media (max-width: 767.98px) {
+	.ct-grid {
+		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+	.ct-card {
+		padding: 22px 20px 20px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ct-card {
+		transition: none;
+	}
+	.ct-card:hover {
+		translate: none;
+	}
+}
+
+/* Certificate picture at the top of a card; opens full size */
+.ct-img {
+	display: block;
+	width: 100%;
+	margin-bottom: 18px;
+	border-radius: 14px;
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ct-img img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	object-position: top center;
+	background: #fff;
+	transition: transform 0.4s ease;
+}
+.ct-img:hover img,
+.ct-img:focus-visible img {
+	transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+	.ct-img img {
+		transition: none;
+	}
+}

@@ -306,8 +306,22 @@
 			a: 'Aasim speaks <b>English</b> and <b>Hindi</b>. His main programming languages are Python and SQL.'
 		},
 		{
+			id: 'certs',
+			kw: [['certification', 3], ['certifications', 3], ['certificate', 3], ['certificates', 3], ['certified', 3], ['credential', 3], ['credentials', 3], ['courses', 2], ['microsoft', 3], ['fabric', 4], ['stanford', 4], ['edunet', 4], ['probability', 3], ['oracle', 4], ['oci', 3], ['generative ai certification', 4], ['skills boost', 4], ['gen ai academy', 5], ['vertex', 3], ['gemini', 3]],
+			a: 'Aasim\'s featured certifications:' +
+				'<ul>' +
+				'<li><b>Microsoft Certified: Fabric Data Engineer Associate</b> (Microsoft, Dec 2026, valid until Dec 2027): Fabric, Spark, PySpark, data pipelines. ' + ext('https://learn.microsoft.com/api/credentials/share/en-us/MohdAasimAnsari-8716/D8FA00E0F2AB84A?sharingId=1CADFE56DB72D739', 'Verify') + '</li>' +
+				'<li><b>Microsoft Certified: Fabric Analytics Engineer Associate</b> (Microsoft, Jul 2026, valid until Jul 2027): Fabric, Power BI, SQL, data modeling. ' + ext('https://learn.microsoft.com/api/credentials/share/en-us/MohdAasimAnsari-8716/3215306F85F82CD1?sharingId=1CADFE56DB72D739', 'Verify') + '</li>' +
+				'<li><b>Probability for AI</b> (Stanford University: Code in Place, Nov 2026): probability, statistics, ML. ' + ext('https://pai.stanford.edu/pai1/certificate/lvjraa', 'Verify') + '</li>' +
+				'<li><b>Advanced Course on Emerging Technologies</b> (Edunet Foundation, Apr 2026): AI, deep learning, edge computing, SAP. ' + ext('https://drive.google.com/file/d/1xqOYVXSt8ssJNMNUPtT3zHW3g07d9hbZ/view?usp=drivesdk', 'View') + '</li>' +
+				'<li><b>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</b> (Oracle Certified Professional, Oracle University, Aug 28, 2025): generative AI on OCI. ' + ext('https://drive.google.com/file/d/1YOzOwVJc27ZiEMNnAap9as6Br7jn8lEu/view?usp=drivesdk', 'View') + '</li>' +
+				'<li><b>Gen AI Academy</b> (Google Cloud Skills Boost, Jul 2, 2025): Vertex AI, Gemini APIs, Imagen, Streamlit and multimodal RAG. ' + ext('https://drive.google.com/file/d/1dP81tWJuRFeiRDfT3YF-TenNqw6BlYft/view?usp=drivesdk', 'View') + '</li>' +
+				'</ul>' +
+				'He has 20 certifications in total. See them on the page: <a href="#certifications-section">Certifications</a>.'
+		},
+		{
 			id: 'stats',
-			kw: ['certification', 'certifications', 'certificate', 'certificates', 'certified', 'achievement', 'achievements', 'awards', 'how many projects', 'numbers', 'courses'],
+			kw: ['achievement', 'achievements', 'awards', 'how many projects', 'how many certifications', 'numbers'],
 			a: function () {
 				return 'Aasim\'s numbers so far:' +
 					'<ul>' +
