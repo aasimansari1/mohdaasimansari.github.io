@@ -289,7 +289,7 @@
 		{
 			id: 'site',
 			kw: [['3d scene', 6], ['3d animation', 6], ['3d', 3], ['low poly', 6], ['lowpoly', 6], ['animation', 3], ['island', 4], ['islands', 4], ['crystal', 4],
-				['this website', 4], ['this site', 4], ['portfolio website', 4], ['website features', 5], ['site features', 5], ['who made this site', 5], ['how was this site', 5], ['themes', 3], ['color theme', 4]],
+				['this website', 4], ['this site', 4], ['portfolio website', 4], ['website features', 5], ['site features', 5], ['who made this site', 5], ['how was this site', 5], ['themes', 3], ['color theme', 4], ['sections', 3], ['menu', 3], ['what is on', 4]],
 			a: 'The 3D scene in the <a href="#about-section">About section</a> is a <b>low-poly illustration of Aasim\'s field</b>: Data &rarr; Insights &rarr; Intelligence.' +
 				'<ul>' +
 				'<li><b>SQL island</b> (left): a stacked database, where the data comes from.</li>' +
@@ -297,8 +297,14 @@
 				'<li><b>Neural Net island</b> (right): a small neural network (intelligence).</li>' +
 				'</ul>' +
 				'Dots of data flow between the islands. On phones only the main island is shown. It follows the site\'s color theme and tilts toward your mouse.' +
-				'<br><br>The portfolio also has 5 color themes and animated backgrounds (the 🎨 button, bottom left), <a href="#skills-section">Skills &amp; Expertise</a> cards, ' +
-				'<a href="#project-section">project cards</a> with View Details, a <a href="#get-in-touch">contact form</a>, and this AI assistant.'
+				'<br><br>The sections, in menu order: <a href="#home-section">Home</a>, <a href="#about-section">About</a>, <a href="#resume-section">Resume</a>, ' +
+				'<a href="#skills-section">Skills</a>, <a href="#project-section">Projects</a>, <a href="#certifications-section">Certifications</a> and <a href="#contact-section">Contact</a>.' +
+				'<ul>' +
+				'<li><b>Projects:</b> project cards with View Details (case studies for SmartCity and Sales Forecasting), plus live GitHub stats.</li>' +
+				'<li><b>Certifications:</b> six certificates from Microsoft, Oracle, Google Cloud, Stanford and Edunet Foundation, each with its certificate picture and a verification link.</li>' +
+				'<li><b>Contact:</b> a <a href="#get-in-touch">contact form</a>, email and resume download.</li>' +
+				'<li>5 color themes and animated backgrounds (the 🎨 button, bottom left), a reading-progress bar at the top, a back-to-top button, and this AI assistant.</li>' +
+				'</ul>'
 		},
 		{
 			id: 'languages',
