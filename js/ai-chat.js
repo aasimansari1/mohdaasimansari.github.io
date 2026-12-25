@@ -289,7 +289,7 @@
 		{
 			id: 'site',
 			kw: [['3d scene', 6], ['3d animation', 6], ['3d', 3], ['low poly', 6], ['lowpoly', 6], ['animation', 3], ['island', 4], ['islands', 4], ['crystal', 4],
-				['this website', 4], ['this site', 4], ['portfolio website', 4], ['website features', 5], ['site features', 5], ['who made this site', 5], ['how was this site', 5], ['themes', 3], ['color theme', 4], ['sections', 3], ['menu', 3], ['what is on', 4]],
+				['this website', 4], ['this site', 4], ['portfolio website', 4], ['website features', 5], ['site features', 5], ['who made this site', 5], ['how was this site', 5], ['themes', 3], ['color theme', 4], ['sections', 3], ['menu', 3], ['what is on', 4], ['quick navigation', 5], ['footer', 3]],
 			a: 'The 3D scene in the <a href="#about-section">About section</a> is a <b>low-poly illustration of Aasim\'s field</b>: Data &rarr; Insights &rarr; Intelligence.' +
 				'<ul>' +
 				'<li><b>SQL island</b> (left): a stacked database, where the data comes from.</li>' +
@@ -298,12 +298,14 @@
 				'</ul>' +
 				'Dots of data flow between the islands. On phones only the main island is shown. It follows the site\'s color theme and tilts toward your mouse.' +
 				'<br><br>The sections, in menu order: <a href="#home-section">Home</a>, <a href="#about-section">About</a>, <a href="#resume-section">Resume</a>, ' +
-				'<a href="#skills-section">Skills</a>, <a href="#project-section">Projects</a>, <a href="#certifications-section">Certifications</a> and <a href="#contact-section">Contact</a>.' +
+				'<a href="#skills-section">Skills</a>, <a href="#project-section">Projects</a>, <a href="#certifications-section">Certifications</a>, <a href="#achievements-section">Achievements</a> and <a href="#contact-section">Contact</a>. ' +
+				'Open the menu with the &#9776; button at the top right; the same links are in Quick Navigation at the bottom of the page.' +
 				'<ul>' +
 				'<li><b>Projects:</b> project cards with View Details (case studies for SmartCity and Sales Forecasting), plus live GitHub stats.</li>' +
 				'<li><b>Certifications:</b> six certificates from Microsoft, Oracle, Google Cloud, Stanford and Edunet Foundation, each with its certificate picture and a verification link.</li>' +
 				'<li><b>Contact:</b> a <a href="#get-in-touch">contact form</a>, email and resume download.</li>' +
-				'<li>5 color themes and animated backgrounds (the 🎨 button, bottom left), a reading-progress bar at the top, a back-to-top button, and this AI assistant.</li>' +
+				'<li><b>Achievements:</b> five awards, including two 1st Prizes at the Project Expo and a 2nd Prize at the SIDDHAHASTHA 2K26 national symposium.</li>' +
+				'<li>5 color themes and animated backgrounds (the moon button at the top, or the 🎨 button at the bottom left), a reading-progress bar at the top, a back-to-top button, and this AI assistant.</li>' +
 				'</ul>'
 		},
 		{
@@ -326,8 +328,21 @@
 				'He has 20 certifications in total. See them on the page: <a href="#certifications-section">Certifications</a>.'
 		},
 		{
+			id: 'achievements',
+			kw: [['achievement', 4], ['achievements', 4], ['award', 4], ['awards', 4], ['prize', 4], ['prizes', 4], ['won', 3], ['win', 2], ['winner', 4], ['runner up', 5], ['runner-up', 5], ['competition', 3], ['hackathon', 3], ['expo', 4], ['project expo', 6], ['symposium', 4], ['siddhahastha', 6], ['udbhav', 6], ['summit', 4], ['ai summit', 6], ['startup', 3], ['paper presentation', 5], ['poster', 3]],
+			a: 'Aasim\'s achievements:' +
+				'<ul>' +
+				'<li>&#127942; <b>1st Prize, Project Expo</b> (2026), Siddhartha Institute of Engineering and Technology.</li>' +
+				'<li>&#127942; <b>1st Prize, Project Expo</b> (2025), Siddhartha Institute of Engineering and Technology.</li>' +
+				'<li>&#127941; <b>2nd Prize, Live Project</b> (2026), SIDDHAHASTHA 2K26, National Level Technical Symposium.</li>' +
+				'<li>&#128640; <b>Runner-Up (2nd Position), Startup Ideas Competition</b> (2026), UDBHAV 2.0, Visvesvaraya College of Engineering and Technology.</li>' +
+				'<li>&#127908; <b>Participant, AI Summit 2026</b>, Guru Nanak Institutions Technical Campus, Hyderabad: poster and paper presentation and startup expo.</li>' +
+				'</ul>' +
+				'See them on the page: <a href="#achievements-section">Achievements</a>.'
+		},
+		{
 			id: 'stats',
-			kw: ['achievement', 'achievements', 'awards', 'how many projects', 'how many certifications', 'numbers'],
+			kw: ['how many projects','how many certifications', 'numbers'],
 			a: function () {
 				return 'Aasim\'s numbers so far:' +
 					'<ul>' +
