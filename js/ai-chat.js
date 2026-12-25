@@ -653,11 +653,14 @@
 		{ label: 'Data science jobs', ask: 'What skills are most in demand for data scientist jobs right now?' }
 	];
 
-	// Follow-up suggestions after an answer, by the topic of the question.
+	// Follow-up suggestions after an answer, by the topic of the question. Topics the visitor
+	// already asked about are skipped and replaced from FOLLOW_POOL, so the suggestions keep changing.
 	var FOLLOW_UPS = {
 		about: ['skills', 'projects', 'hire'],
-		skills: ['projects', 'recommend', 'experience'],
-		projects: ['recommend', 'skills', 'hire'],
+		skills: ['projects', 'certs', 'recommend'],
+		projects: ['p-smartcity', 'p-sales', 'recommend'],
+		certs: ['achievements', 'skills', 'hire'],
+		achievements: ['certs', 'projects', 'hire'],
 		experience: ['education', 'resume', 'hire'],
 		technohacks: ['experience', 'projects', 'hire'],
 		education: ['experience', 'skills', 'resume'],
@@ -666,11 +669,14 @@
 		contact: ['resume', 'projects'],
 		social: ['projects', 'contact'],
 		roles: ['skills', 'hire'],
-		stats: ['projects', 'skills'],
+		stats: ['achievements', 'certs', 'projects'],
 		hobbies: ['about', 'projects'],
-		site: ['skills', 'projects'],
+		site: ['achievements', 'projects'],
 		greeting: ['about', 'projects', 'hire']
 	};
+	var FOLLOW_POOL = ['projects', 'skills', 'achievements', 'certs', 'experience', 'education', 'resume', 'contact', 'hire'];
+	// Projects in page order: after one project, the next two are suggested.
+	var PROJECT_IDS = ['p-smartcity', 'p-sales', 'p-salary', 'p-veltrix', 'p-password'];
 	var FOLLOW_CHIPS = {
 		about: { label: 'About Aasim', ask: 'Tell me about Aasim' },
 		skills: { label: 'His skills', ask: 'What are his skills?' },
@@ -679,9 +685,31 @@
 		education: { label: 'Education', ask: 'What is his education?' },
 		resume: { label: 'Resume', ask: 'Can I see his resume?' },
 		contact: { label: 'Contact', ask: 'How can I contact him?' },
+		certs: { label: '🎓 Certifications', ask: 'What certifications does he have?' },
+		achievements: { label: '🏆 Achievements', ask: 'What awards and achievements does he have?' },
 		hire: { label: '💼 Hire Me', act: 'hire' },
-		recommend: { label: '✨ Recommend a project', act: 'recommend' }
+		recommend: { label: '✨ Recommend a project', act: 'recommend' },
+		'p-smartcity': { label: 'SmartCity case study', ask: 'Tell me about the SmartCity project' },
+		'p-sales': { label: 'Sales Forecasting project', ask: 'Tell me about the Sales Forecasting project' },
+		'p-salary': { label: 'Salary Estimator project', ask: 'Tell me about the Salary Estimator project' },
+		'p-veltrix': { label: 'Veltrix project', ask: 'Tell me about the Veltrix project' },
+		'p-password': { label: 'Password project', ask: 'Tell me about the Password project' }
 	};
+
+	// "Ask AI about this project" buttons on the project cards: card title -> question.
+	var CARD_QUESTIONS = [
+		[/smart ?city/i, FOLLOW_CHIPS['p-smartcity'].ask],
+		[/sales/i, FOLLOW_CHIPS['p-sales'].ask],
+		[/salary/i, FOLLOW_CHIPS['p-salary'].ask],
+		[/veltrix/i, FOLLOW_CHIPS['p-veltrix'].ask],
+		[/password/i, FOLLOW_CHIPS['p-password'].ask]
+	];
+
+	// Greeting by the visitor's local time of day (English only).
+	function dayGreeting() {
+		var hr = new Date().getHours();
+		return hr >= 5 && hr < 12 ? 'Good morning!' : hr >= 12 && hr < 17 ? 'Good afternoon!' : 'Good evening!';
+	}
 
 	// Reply languages. "speech" is the voice-input language code.
 	var LANGS = [
@@ -842,6 +870,7 @@
 
 		var greeted = false;
 		var busy = false;
+		var asked = {}; // topics the visitor asked about in this chat, so follow-ups don't repeat them
 		var history = []; // { role: 'user' | 'assistant', content: plain text }, sent to the AI
 		var saved = []; // { cls, html }: the messages on screen, kept for this browser tab
 
@@ -930,10 +959,24 @@
 			var tokens = norm.trim().split(' ').filter(Boolean);
 			var match = bestTopic(norm, tokens);
 			var id = match.topic && match.score >= 2 ? match.topic.id : '';
-			if (id.indexOf('p-') === 0) id = 'projects';
-			var keys = FOLLOW_UPS[id];
-			if (!keys) return '';
-			return '<div class="aac-follow">' + keys.map(function (k) { return chipHtml(FOLLOW_CHIPS[k]); }).join('') + '</div>';
+			if (!id) return '';
+			asked[id] = true;
+			var keys;
+			var p = PROJECT_IDS.indexOf(id);
+			if (p !== -1) {
+				keys = [PROJECT_IDS[(p + 1) % PROJECT_IDS.length], PROJECT_IDS[(p + 2) % PROJECT_IDS.length], 'hire'];
+			} else {
+				keys = FOLLOW_UPS[id];
+				if (!keys) return '';
+				keys = keys.slice();
+			}
+			keys = keys.filter(function (k) { return !asked[k]; });
+			for (var i = 0; i < FOLLOW_POOL.length && keys.length < 3; i++) {
+				var k = FOLLOW_POOL[i];
+				if (!asked[k] && k !== id && keys.indexOf(k) === -1) keys.push(k);
+			}
+			if (!keys.length) return '';
+			return '<div class="aac-follow">' + keys.slice(0, 3).map(function (k) { return chipHtml(FOLLOW_CHIPS[k]); }).join('') + '</div>';
 		}
 
 		function chipHtml(c) {
@@ -954,6 +997,7 @@
 			if (busy) return;
 			var html = name === 'hire' ? HIRE_HTML : interestPicker();
 			var userText = name === 'hire' ? 'I want to hire Aasim' : 'Recommend a project for me';
+			asked[name] = true;
 			addMessage('aac-user', label.replace(/^\W+\s*/, '') || userText, false);
 			history.push({ role: 'user', content: userText });
 			history.push({ role: 'assistant', content: htmlToText(html) });
@@ -1016,6 +1060,7 @@
 		function greet() {
 			var l = currentLang();
 			var hello = GREETINGS[l.code] || GREETINGS.en;
+			if (hello === GREETINGS.en) hello = hello.replace('Hi!', dayGreeting());
 			addMessage('aac-bot', hello + ' ' +
 				(API_URL
 					? 'Ask me anything about Aasim\'s skills, projects, experience or education, or any other question: I can search the web for the latest information.'
@@ -1030,6 +1075,7 @@
 			log.innerHTML = '';
 			history = [];
 			saved = [];
+			asked = {};
 			save('sessionStorage', STORE_KEY, null);
 			greet();
 			input.focus();
@@ -1146,6 +1192,35 @@
 
 		// A link ending in #chat opens the assistant directly.
 		if (location.hash === '#chat') open();
+
+		// For other scripts: open the chat, or open it and ask a question.
+		window.AasimChat = {
+			open: open,
+			ask: function (q) { open(); ask(q); }
+		};
+
+		// "Ask AI about this project" on each project card (also inside View Details, which copies the buttons).
+		[].forEach.call(document.querySelectorAll('.pj-card'), function (card) {
+			var title = card.querySelector('h3'), row = card.querySelector('.pj-btns');
+			if (!title || !row || row.querySelector('.pj-ask')) return;
+			var q = '';
+			CARD_QUESTIONS.forEach(function (c) { if (!q && c[0].test(title.textContent)) q = c[1]; });
+			if (!q) q = 'Tell me about the ' + title.textContent.trim() + ' project';
+			var b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'pj-btn pj-ask';
+			b.setAttribute('data-chat-ask', q);
+			b.innerHTML = '<span aria-hidden="true">✨</span> Ask AI about this project';
+			row.appendChild(b);
+		});
+		document.addEventListener('click', function (e) {
+			var t = e.target.closest ? e.target.closest('[data-chat-ask]') : null;
+			if (!t) return;
+			var dlg = t.closest('.pj-dialog');
+			var x = dlg && dlg.querySelector('.pj-close');
+			if (x) x.click();
+			window.AasimChat.ask(t.getAttribute('data-chat-ask'));
+		});
 	}
 
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
