@@ -543,10 +543,12 @@
 	 * ------------------------------------------------------------- */
 	var CSS = [
 		'.aac-root,.aac-root *{box-sizing:border-box;font-family:Poppins,Arial,sans-serif}',
-		'.aac-launch{position:fixed;right:22px;bottom:22px;z-index:99998;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:var(--st-accent,#ffbd39);color:#111;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;transition:transform .2s}',
-		'.aac-launch:hover{transform:scale(1.08)}',
+		'.aac-launch{position:fixed;right:22px;bottom:22px;z-index:99998;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.65),rgba(255,255,255,0) 46%),radial-gradient(circle at 70% 85%,rgba(0,0,0,.28),rgba(0,0,0,0) 55%),var(--st-accent,#ffbd39);color:#111;box-shadow:0 12px 26px rgba(0,0,0,.55),0 3px 6px rgba(0,0,0,.35),inset 0 -5px 10px rgba(0,0,0,.22),inset 0 3px 5px rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s}',
+		'.aac-launch:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 16px 32px rgba(0,0,0,.6),0 0 22px var(--st-accent,#ffbd39),inset 0 -5px 10px rgba(0,0,0,.22),inset 0 3px 5px rgba(255,255,255,.45)}',
 		'.aac-root button:focus-visible,.aac-root select:focus-visible{outline:2px solid #fff;outline-offset:2px}',
-		'.aac-launch svg{width:28px;height:28px}',
+		'.aac-launch svg{width:44px;height:44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));animation:aac-bob 3s ease-in-out infinite}',
+		'@keyframes aac-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}',
+		'.aac-avatar .aac-bot3d{width:28px;height:28px}',
 		'.aac-hint{position:fixed;right:92px;bottom:34px;z-index:99998;background:#fff;color:#111;font-size:13px;font-weight:500;padding:8px 14px;border-radius:18px 18px 4px 18px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}',
 		'.aac-panel{position:fixed;right:22px;bottom:94px;z-index:99999;width:380px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 120px);background:#141414;border:1px solid #2e2e2e;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden}',
 		'.aac-panel.aac-open{display:flex;animation:aac-in .22s ease-out}',
@@ -614,7 +616,7 @@
 		'.aac-light .aac-mic.aac-listening{color:#fff}',
 		'.aac-light .aac-typing span{background:#aaa}',
 		'@media (max-width:480px){.aac-panel{left:10px;right:10px;width:auto;max-width:none;bottom:84px;height:calc(100vh - 100px);max-height:580px}.aac-launch{right:14px;bottom:14px}.aac-hint{right:82px;bottom:26px}.aac-avatar{display:none}}',
-		'@media (prefers-reduced-motion:reduce){.aac-panel.aac-open,.aac-typing span,.aac-mic.aac-listening{animation:none}.aac-launch{transition:none}}'
+		'@media (prefers-reduced-motion:reduce){.aac-panel.aac-open,.aac-typing span,.aac-mic.aac-listening{animation:none}.aac-launch{transition:none}.aac-launch svg{animation:none}}'
 	].join('');
 
 	// Quick buttons under the chat. "act" runs a built-in action; "ask" sends a question.
@@ -703,7 +705,29 @@
 		} catch (e) { /* storage blocked: the chat still works, it just isn't remembered */ }
 	}
 
-	var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+	// 3D-style robot head for the chat button and the panel header.
+	var ROBOT_3D =
+		'<svg class="aac-bot3d" viewBox="0 0 64 64" aria-hidden="true">' +
+		'<defs>' +
+		'<linearGradient id="aac3d-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e3e6ee"/><stop offset="1" stop-color="#8f97a8"/></linearGradient>' +
+		'<linearGradient id="aac3d-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3240"/><stop offset="1" stop-color="#07090d"/></linearGradient>' +
+		'<radialGradient id="aac3d-glow" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#8af7ff"/><stop offset="1" stop-color="#00a8ff"/></radialGradient>' +
+		'</defs>' +
+		'<ellipse cx="32" cy="57" rx="15" ry="2.6" fill="#000" opacity=".22"/>' +
+		'<rect x="30.4" y="8" width="3.2" height="9" rx="1.6" fill="url(#aac3d-metal)"/>' +
+		'<circle cx="32" cy="7.5" r="4" fill="url(#aac3d-glow)"/>' +
+		'<rect x="6" y="27" width="7" height="14" rx="3.5" fill="url(#aac3d-metal)"/>' +
+		'<rect x="51" y="27" width="7" height="14" rx="3.5" fill="url(#aac3d-metal)"/>' +
+		'<rect x="11" y="16" width="42" height="37" rx="13" fill="url(#aac3d-metal)"/>' +
+		'<rect x="16" y="18.5" width="32" height="5" rx="2.5" fill="#fff" opacity=".75"/>' +
+		'<rect x="15.5" y="26" width="33" height="20" rx="10" fill="url(#aac3d-visor)"/>' +
+		'<path d="M19.5 29.5q12.5-3.8 25 0" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>' +
+		'<ellipse cx="25" cy="35.5" rx="4" ry="4.6" fill="url(#aac3d-glow)"/>' +
+		'<ellipse cx="39" cy="35.5" rx="4" ry="4.6" fill="url(#aac3d-glow)"/>' +
+		'<path d="M27.5 41.5q4.5 2.6 9 0" fill="none" stroke="#8af7ff" stroke-width="2" stroke-linecap="round"/>' +
+		'</svg>';
+
+	var ICON_SUN ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 	var ICON_MOON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 019.4 3.5a8.5 8.5 0 1011.1 11.1z"/></svg>';
 	var ICON_CLEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
 	var ICON_MIC = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-2.1a7 7 0 006-6.9h-2z"/></svg>';
@@ -715,8 +739,7 @@
 
 		var root = el('div', 'aac-root');
 
-		var launch = el('button', 'aac-launch',
-			'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.2c1 .3 2.1.4 3.2.4 5.5 0 10-3.6 10-8.2S17.5 3 12 3zm-4 9.2a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm4 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm4 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4z"/></svg>');
+		var launch = el('button', 'aac-launch', ROBOT_3D);
 		launch.type = 'button';
 		launch.setAttribute('aria-label', 'Open chat with Aasim\'s AI assistant');
 		launch.setAttribute('aria-expanded', 'false');
@@ -729,7 +752,7 @@
 
 		/* Header: title, language, theme, clear, close */
 		var head = el('div', 'aac-head',
-			'<div class="aac-avatar" aria-hidden="true">AI</div>' +
+			'<div class="aac-avatar" aria-hidden="true">' + ROBOT_3D.replace(/aac3d-/g, 'aac3h-') + '</div>' +
 			'<div class="aac-titles"><p class="aac-title">Aasim\'s AI Assistant</p><p class="aac-sub">' +
 			(API_URL ? 'Ask about Aasim, or anything else' : 'Ask anything about my profile') + '</p></div>');
 
