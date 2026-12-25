@@ -3,7 +3,7 @@
  *
  * Adds a small round button in the bottom-left corner. Visitors pick:
  *   - a color theme: Classic (the original black and yellow look), Ocean, Forest, Purple, Sunset
- *   - a background animation: Off, Particles, Glow
+ *   - a background animation: Off, Particles, Data Rain, Retro Grid, Hex Grid
  * Choices are remembered in the visitor's browser. "Classic" changes nothing, so with it
  * the site looks exactly as designed. The AI chat window follows the theme color.
  */
@@ -20,7 +20,9 @@
 	var ANIMS = [
 		{ id: 'off', name: 'Off' },
 		{ id: 'particles', name: 'Particles' },
-		{ id: 'glow', name: 'Glow' }
+		{ id: 'rain', name: 'Data Rain' },
+		{ id: 'grid', name: 'Retro Grid' },
+		{ id: 'hex', name: 'Hex Grid' }
 	];
 	var THEME_KEY = 'site-theme';
 	var ANIM_KEY = 'site-anim';
@@ -105,20 +107,12 @@
 		'.st-dot i{position:absolute;right:0;bottom:0;width:50%;height:50%;border-top-left-radius:100%}',
 		'.st-theme[aria-pressed="true"]{color:#fff}',
 		'.st-theme[aria-pressed="true"] .st-dot{border-color:#fff;box-shadow:0 0 0 2px var(--st-accent,#ffbd39)}',
-		'.st-anims{display:flex;gap:6px}',
-		'.st-anim{flex:1;background:#242424;border:1px solid #3a3a3a;color:#ddd;font-size:12.5px;padding:8px 6px;border-radius:10px;cursor:pointer}',
+		'.st-anims{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}',
+		'.st-anim{background:#242424;border:1px solid #3a3a3a;color:#ddd;font-size:12.5px;padding:8px 6px;border-radius:10px;cursor:pointer}',
 		'.st-anim[aria-pressed="true"]{background:var(--st-accent,#ffbd39);border-color:var(--st-accent,#ffbd39);color:#111;font-weight:600}',
-		'#st-canvas,#st-glow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}',
-		'#st-glow{overflow:hidden;opacity:.55}',
-		'#st-glow span{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(60px);opacity:.35;background:radial-gradient(circle,var(--st-accent,#ffbd39) 0%,transparent 65%)}',
-		'#st-glow span:nth-child(1){left:-15vmax;top:-20vmax;animation:st-float1 24s ease-in-out infinite alternate}',
-		'#st-glow span:nth-child(2){right:-20vmax;bottom:-25vmax;animation:st-float2 30s ease-in-out infinite alternate;opacity:.25}',
-		'#st-glow span:nth-child(3){left:30vw;top:40vh;width:40vmax;height:40vmax;animation:st-float3 36s ease-in-out infinite alternate;opacity:.18}',
-		'@keyframes st-float1{to{transform:translate(35vw,45vh) scale(1.2)}}',
-		'@keyframes st-float2{to{transform:translate(-40vw,-35vh) scale(.9)}}',
-		'@keyframes st-float3{to{transform:translate(-25vw,-30vh) scale(1.3)}}',
+		'#st-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}',
 		'@media (max-width:480px){.st-btn{left:14px;bottom:14px;width:44px;height:44px}.st-panel{left:12px;bottom:70px}}',
-		'@media (prefers-reduced-motion:reduce){#st-glow span{animation:none}.st-panel.st-open{animation:none}.st-btn{transition:none}}'
+		'@media (prefers-reduced-motion:reduce){.st-panel.st-open{animation:none}.st-btn{transition:none}}'
 	].join('');
 
 	var ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 000 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0022 9.8C22 5.5 17.5 2 12 2zM6.5 12a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3 4a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>';
@@ -128,7 +122,9 @@
 	 * ------------------------------------------------------------- */
 	var root = document.documentElement;
 	var theme = find(THEMES, load(THEME_KEY));
-	var anim = find(ANIMS, load(ANIM_KEY) || (reduceMotion ? 'off' : 'particles'));
+	var savedAnim = load(ANIM_KEY);
+	if (savedAnim === 'glow') savedAnim = 'particles'; // Glow was removed
+	var anim = find(ANIMS, savedAnim || (reduceMotion ? 'off' : 'particles'));
 
 	function applyTheme(t) {
 		theme = t;
@@ -151,7 +147,9 @@
 	/* ---------------------------------------------------------------
 	 * Particles: drifting dots in the theme color, joined by faint lines.
 	 * ------------------------------------------------------------- */
-	function Particles() {
+	/* Also draws the other canvas backgrounds: mode is 'particles', 'rain' (falling 0s and 1s),
+	   'grid' (retro grid floor scrolling to a horizon) or 'hex' (honeycomb cells lighting up). */
+	function Particles(mode) {
 		var canvas = document.createElement('canvas');
 		canvas.id = 'st-canvas';
 		canvas.setAttribute('aria-hidden', 'true');
@@ -159,6 +157,78 @@
 		var ctx = canvas.getContext('2d');
 		var dots = [], w = 0, h = 0, raf = 0, rgb = '255,189,57';
 		var LINK = 130;
+		var drops = [], lastRain = 0, RAIN = 16;
+		var cells = [], HEX = 26;
+
+		function c(a) { return 'rgba(' + rgb + ',' + a + ')'; }
+
+		function setup() {
+			var i, x, y, r;
+			if (mode === 'rain') {
+				var cols = Math.ceil(w / RAIN);
+				while (drops.length < cols) drops.push(Math.random() * -50);
+				drops.length = cols;
+			} else if (mode === 'hex') {
+				cells = [];
+				var dx = HEX * Math.sqrt(3), dy = HEX * 1.5;
+				for (y = 0, r = 0; y < h + HEX; y += dy, r++) {
+					for (x = (r % 2) * dx / 2; x < w + HEX; x += dx) cells.push({ x: x, y: y, a: 0 });
+				}
+			}
+		}
+
+		function drawRain(t) {
+			if (t - lastRain < 60) return;
+			lastRain = t;
+			ctx.globalCompositeOperation = 'destination-out';
+			ctx.fillStyle = 'rgba(0,0,0,0.16)';
+			ctx.fillRect(0, 0, w, h);
+			ctx.globalCompositeOperation = 'source-over';
+			ctx.font = '14px monospace';
+			for (var i = 0; i < drops.length; i++) {
+				var y = drops[i] * RAIN;
+				ctx.fillStyle = c(Math.random() < 0.08 ? 0.75 : 0.32);
+				ctx.fillText(Math.random() < 0.5 ? '0' : '1', i * RAIN, y);
+				if (y > h && Math.random() > 0.975) drops[i] = 0; else drops[i]++;
+			}
+		}
+
+		function drawGrid(t) {
+			ctx.clearRect(0, 0, w, h);
+			var hz = h * 0.5, k = (t / 1800) % 1, i, z, y;
+			var g = ctx.createLinearGradient(0, hz - 80, 0, hz + 10);
+			g.addColorStop(0, c(0)); g.addColorStop(1, c(0.16));
+			ctx.fillStyle = g; ctx.fillRect(0, hz - 80, w, 90);
+			ctx.lineWidth = 1;
+			for (i = 0; i < 16; i++) {
+				z = (i + k) / 16; y = hz + (h - hz) * z * z;
+				ctx.strokeStyle = c((0.05 + 0.3 * z).toFixed(3));
+				ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+			}
+			ctx.strokeStyle = c(0.18);
+			for (i = -14; i <= 14; i++) {
+				ctx.beginPath(); ctx.moveTo(w / 2 + i * 10, hz); ctx.lineTo(w / 2 + i * w / 8, h); ctx.stroke();
+			}
+		}
+
+		function drawHex() {
+			ctx.clearRect(0, 0, w, h);
+			if (Math.random() < 0.3 && cells.length) cells[Math.floor(Math.random() * cells.length)].a = 1;
+			ctx.lineWidth = 1;
+			for (var n = 0; n < cells.length; n++) {
+				var o = cells[n];
+				ctx.beginPath();
+				for (var i = 0; i < 6; i++) {
+					var an = Math.PI / 3 * i + Math.PI / 6;
+					var x = o.x + (HEX - 2) * Math.cos(an), y = o.y + (HEX - 2) * Math.sin(an);
+					if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+				}
+				ctx.closePath();
+				if (o.a > 0.01) { ctx.fillStyle = c((o.a * 0.22).toFixed(3)); ctx.fill(); o.a *= 0.975; }
+				ctx.strokeStyle = c((0.06 + o.a * 0.4).toFixed(3));
+				ctx.stroke();
+			}
+		}
 
 		function hexToRgb(hex) {
 			var n = parseInt(hex.slice(1), 16);
@@ -181,9 +251,17 @@
 				});
 			}
 			dots.length = count;
+			setup();
 		}
 
-		function frame() {
+		function frame(t) {
+			if (mode !== 'particles') {
+				if (mode === 'rain') drawRain(t || 0);
+				else if (mode === 'grid') drawGrid(t || 0);
+				else drawHex();
+				raf = requestAnimationFrame(frame);
+				return;
+			}
 			ctx.clearRect(0, 0, w, h);
 			for (var i = 0; i < dots.length; i++) {
 				var d = dots[i];
@@ -227,16 +305,8 @@
 	function applyAnim(a) {
 		anim = a;
 		if (particles) { particles.destroy(); particles = null; }
-		var glow = document.getElementById('st-glow');
-		if (glow) glow.parentNode.removeChild(glow);
-		if (a.id === 'particles' && window.requestAnimationFrame && document.createElement('canvas').getContext) {
-			particles = new Particles();
-		} else if (a.id === 'glow') {
-			glow = document.createElement('div');
-			glow.id = 'st-glow';
-			glow.setAttribute('aria-hidden', 'true');
-			glow.innerHTML = '<span></span><span></span><span></span>';
-			document.body.insertBefore(glow, document.body.firstChild);
+		if (a.id !== 'off' && window.requestAnimationFrame && document.createElement('canvas').getContext) {
+			particles = new Particles(a.id);
 		}
 	}
 
