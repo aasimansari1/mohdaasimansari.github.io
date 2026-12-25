@@ -26,7 +26,7 @@
 		linkedin: 'https://www.linkedin.com/in/mohdaasimansari/',
 		github: 'https://github.com/aasimansari1',
 		email: 'mohdaasimansari2003@gmail.com',
-		resume: 'https://drive.google.com/file/d/1CXeIItRgvHFIfUGGA6rgYvLSLp67H2Pr/view?usp=drivesdk',
+		resume: 'https://drive.google.com/file/d/1tm-pyCWOhEqmw44GGa3XusFrINdJTzXf/view?usp=drive_link',
 		kaggle: 'https://www.kaggle.com/aasim2003'
 	};
 
@@ -131,7 +131,7 @@
 		{
 			id: 'about',
 			kw: [['about', 1], 'yourself', 'himself', 'introduce', 'introduction', 'intro', 'who is', 'bio', 'summary', 'overview', ['aasim', 1], 'kaun', 'tell me about aasim', 'about him', 'about you', 'background'],
-			a: '<b>Mohd Aasim Ansari</b> is a Data Scientist and final-year B.Tech Computer Science &amp; Engineering student at JNTUH, Hyderabad (graduating 2027). He describes himself as a <b>Problem Solver, Data Scientist and Critical Thinker</b>.' +
+			a: '<b>Mohd Aasim Ansari</b> is a Data Scientist and final-year B.Tech Computer Science &amp; Engineering student at JNTUH, Hyderabad (graduating 2027). He describes himself as a <b>Data Scientist, Critical Thinker and Problem Solver</b>.' +
 				'<br><br>His focus is <b>Full Stack Data Science with Generative AI and Agentic AI</b>: Python, SQL, Machine Learning, LLMs, AI agents and Power BI. He has completed 25+ projects and loves solving business problems and uncovering hidden data stories.' +
 				'<br><br>He was born and brought up in Uttar Pradesh, India.'
 		},
