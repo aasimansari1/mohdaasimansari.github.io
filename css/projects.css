@@ -433,3 +433,18 @@
 		padding: 22px 16px;
 	}
 }
+
+/* "Ask AI about this project" (added by js/ai-chat.js): its own row under the other buttons */
+.pj-btn.pj-ask {
+	flex-basis: 100%;
+	justify-content: center;
+	border-color: var(--st-accent, #ffbd39);
+	color: var(--st-accent, #ffbd39) !important;
+	background: transparent;
+}
+
+.pj-btn.pj-ask:hover,
+.pj-btn.pj-ask:focus-visible {
+	background: var(--st-accent, #ffbd39);
+	color: #111 !important;
+}
