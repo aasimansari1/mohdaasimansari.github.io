@@ -68,6 +68,8 @@
 	<link rel="stylesheet" href="css/cards.css">
 	<link rel="stylesheet" href="css/lowpoly.css">
 	<link rel="stylesheet" href="css/certs.css">
+	<link rel="stylesheet" href="css/achievements.css">
+	<link rel="stylesheet" href="css/nav.css">
 
 
 
@@ -192,13 +194,18 @@
 <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
 
 
-	<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
+	<nav class="navbar navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
 		<div class="container">
 			<a class="navbar-brand" href="index.html">Mohd Aasim Ansari</a>
-			<button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse"
-				data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-				<span class="oi oi-menu"></span> Menu
-			</button>
+			<div class="nv-actions">
+				<button type="button" class="nv-round nv-theme" aria-label="Change theme and background">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+				</button>
+				<button class="navbar-toggler nv-round js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse"
+					data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Open menu">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+				</button>
+			</div>
 
 			<div class="collapse navbar-collapse" id="ftco-nav">
 				<ul class="navbar-nav nav ml-auto">
@@ -208,6 +215,7 @@
 					<li class="nav-item"><a href="#skills-section" class="nav-link"><span>Skills</span></a></li>
 					<li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
 					<li class="nav-item"><a href="#certifications-section" class="nav-link"><span>Certifications</span></a></li>
+					<li class="nav-item"><a href="#achievements-section" class="nav-link"><span>Achievements</span></a></li>
 					<li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
 				</ul>
 			</div>
@@ -775,6 +783,54 @@
 		</div>
 	</section>
 
+	<section class="ftco-section" id="achievements-section">
+		<div class="container">
+			<div class="row justify-content-center pb-5">
+				<div class="col-md-10 heading-section text-center ftco-animate">
+					<h1 class="big big-2">Awards</h1>
+					<h2 class="mb-4">Achievements</h2>
+					<p>Prizes and participation in project expos, national technical symposiums, startup competitions and AI summits.</p>
+				</div>
+			</div>
+
+			<!-- Achievement cards (css/achievements.css) -->
+			<div class="ac-grid">
+				<article class="ac-card">
+					<span class="ac-year">2026</span>
+					<div class="ac-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+					<h3>1st Prize, Project Expo</h3>
+					<p class="ac-org">Siddhartha Institute of Engineering and Technology</p>
+				</article>
+				<article class="ac-card">
+					<span class="ac-year">2025</span>
+					<div class="ac-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+					<h3>1st Prize, Project Expo</h3>
+					<p class="ac-org">Siddhartha Institute of Engineering and Technology</p>
+				</article>
+				<article class="ac-card">
+					<span class="ac-year">2026</span>
+					<div class="ac-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></svg></div>
+					<h3>2nd Prize, Live Project</h3>
+					<p class="ac-event">SIDDHAHASTHA 2K26, National Level Technical Symposium</p>
+				</article>
+				<article class="ac-card">
+					<span class="ac-year">2026</span>
+					<div class="ac-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+					<h3>Runner-Up (2nd Position), Startup Ideas Competition</h3>
+					<p class="ac-event">UDBHAV 2.0</p>
+					<p class="ac-org">Visvesvaraya College of Engineering and Technology</p>
+				</article>
+				<article class="ac-card">
+					<span class="ac-year">2026</span>
+					<div class="ac-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></div>
+					<h3>Participant, AI Summit 2026</h3>
+					<p class="ac-org">Guru Nanak Institutions Technical Campus, Hyderabad</p>
+					<p class="ac-note">Poster and Paper Presentation / Startup Expo</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
 
 	<section class="ftco-section ftco-no-pt ftco-no-pb ftco-counter img" id="section-counter">
 		<div class="container">
@@ -939,6 +995,23 @@
 
 	<footer class="ftco-footer ftco-section">
 		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-12">
+					<nav class="ft-nav" aria-label="Quick navigation">
+						<h2 class="ft-nav-title">Quick Navigation</h2>
+						<ul>
+							<li><a href="#home-section">Home</a></li>
+							<li><a href="#about-section">About</a></li>
+							<li><a href="#resume-section">Resume</a></li>
+							<li><a href="#skills-section">Skills</a></li>
+							<li><a href="#project-section">Projects</a></li>
+							<li><a href="#certifications-section">Certifications</a></li>
+							<li><a href="#achievements-section">Achievements</a></li>
+							<li><a href="#contact-section">Contact</a></li>
+						</ul>
+					</nav>
+				</div>
+			</div>
 			<div class="row">
 				<div class="col-md-12 text-center">
 
@@ -985,6 +1058,7 @@
 	<script src="js/lowpoly.js"></script>
 	<script src="js/contact-form.js"></script>
 	<script src="js/scroll-extras.js"></script>
+	<script src="js/nav.js"></script>
 	<script src="js/ai-chat.js"></script>
 
 </body>

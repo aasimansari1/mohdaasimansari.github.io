@@ -1,0 +1,111 @@
+/* Achievements section: cards with an icon tile, a year badge, title and event.
+   Colors follow the site theme (js/site-theme.js). */
+
+.ac-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 28px;
+	padding-bottom: 2em;
+}
+
+.ac-card {
+	position: relative;
+	background: rgba(255, 255, 255, 0.035);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 24px;
+	padding: 30px 28px 28px;
+	transition: border-color 0.3s, box-shadow 0.3s, translate 0.3s;
+}
+
+.ac-card:hover {
+	border-color: var(--st-accent, #ffbd39);
+	box-shadow: 0 0 28px -6px var(--st-accent, #ffbd39);
+	translate: 0 -4px;
+}
+
+.ac-icon {
+	width: 72px;
+	height: 72px;
+	border-radius: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 22px;
+	color: #111;
+	background: var(--st-accent, #ffbd39);
+	box-shadow: 0 10px 24px -10px var(--st-accent, #ffbd39), inset 0 -4px 0 rgba(0, 0, 0, 0.18);
+}
+
+.ac-icon svg {
+	width: 36px;
+	height: 36px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.ac-year {
+	position: absolute;
+	top: 22px;
+	right: 22px;
+	padding: 4px 14px;
+	border-radius: 999px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--st-accent, #ffbd39);
+	border: 1px solid var(--st-accent, #ffbd39);
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.ac-card h3 {
+	color: #fff;
+	font-size: 21px;
+	font-weight: 600;
+	line-height: 1.35;
+	margin: 0 0 10px;
+}
+
+.ac-event {
+	color: #ddd;
+	font-size: 15.5px;
+	font-weight: 500;
+	margin: 0 0 6px;
+}
+
+.ac-org {
+	color: #aaa;
+	font-size: 15px;
+	line-height: 1.55;
+	margin: 0;
+}
+
+.ac-note {
+	color: #999;
+	font-size: 14.5px;
+	font-style: italic;
+	margin: 12px 0 0;
+}
+
+@media (max-width: 991.98px) {
+	.ac-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767.98px) {
+	.ac-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ac-card {
+		transition: none;
+	}
+
+	.ac-card:hover {
+		translate: none;
+	}
+}
