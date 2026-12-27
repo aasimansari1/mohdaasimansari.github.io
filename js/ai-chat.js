@@ -254,7 +254,7 @@
 				return 'Find Aasim online:' +
 					'<ul>' +
 					'<li>' + ext(LINKS.linkedin, 'LinkedIn') + '</li>' +
-					'<li>' + ext(LINKS.github, 'GitHub') + ': ' + ghStats() + ', 4,300+ contributions</li>' +
+					'<li>' + ext(LINKS.github, 'GitHub') + ': ' + ghStats() + ', 2,260+ contributions</li>' +
 					'<li>' + ext(LINKS.kaggle, 'Kaggle') + '</li>' +
 					'</ul>';
 			}
@@ -349,7 +349,7 @@
 					'<li>25+ projects completed</li>' +
 					'<li>20 certifications</li>' +
 					'<li>30 achievements</li>' +
-					'<li>4,300+ GitHub contributions</li>' +
+					'<li>2,260+ GitHub contributions</li>' +
 					'<li>On GitHub: ' + ghStats() + '</li>' +
 					'</ul>';
 			}
