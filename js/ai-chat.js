@@ -289,7 +289,7 @@
 		{
 			id: 'site',
 			kw: [['3d scene', 6], ['3d animation', 6], ['3d', 3], ['low poly', 6], ['lowpoly', 6], ['animation', 3], ['island', 4], ['islands', 4], ['crystal', 4],
-				['this website', 4], ['this site', 4], ['portfolio website', 4], ['website features', 5], ['site features', 5], ['who made this site', 5], ['how was this site', 5], ['themes', 3], ['color theme', 4], ['sections', 3], ['menu', 3], ['what is on', 4], ['quick navigation', 5], ['footer', 3]],
+				['this website', 4], ['this site', 4], ['portfolio website', 4], ['website features', 5], ['site features', 5], ['who made this site', 5], ['how was this site', 5], ['themes', 3], ['color theme', 4], ['sections', 3], ['menu', 3], ['what is on', 4], ['quick navigation', 5], ['footer', 3], ['animated background', 6], ['backgrounds', 3], ['data rain', 6], ['retro grid', 6], ['hex grid', 6], ['cursor trail', 6], ['dark mode', 4]],
 			a: 'The 3D scene in the <a href="#about-section">About section</a> is a <b>low-poly illustration of Aasim\'s field</b>: Data &rarr; Insights &rarr; Intelligence.' +
 				'<ul>' +
 				'<li><b>SQL island</b> (left): a stacked database, where the data comes from.</li>' +
@@ -301,11 +301,12 @@
 				'<a href="#skills-section">Skills</a>, <a href="#project-section">Projects</a>, <a href="#certifications-section">Certifications</a>, <a href="#achievements-section">Achievements</a> and <a href="#contact-section">Contact</a>. ' +
 				'Open the menu with the &#9776; button at the top right; the same links are in Quick Navigation at the bottom of the page.' +
 				'<ul>' +
-				'<li><b>Projects:</b> project cards with View Details (case studies for SmartCity and Sales Forecasting), plus live GitHub stats.</li>' +
+				'<li><b>Projects:</b> project cards with View Details (case studies for SmartCity and Sales Forecasting), an "Ask AI about this project" button that opens this chat about that project, plus live GitHub stats.</li>' +
 				'<li><b>Certifications:</b> six certificates from Microsoft, Oracle, Google Cloud, Stanford and Edunet Foundation, each with its certificate picture and a verification link.</li>' +
 				'<li><b>Contact:</b> a <a href="#get-in-touch">contact form</a>, email and resume download.</li>' +
 				'<li><b>Achievements:</b> five awards, including two 1st Prizes at the Project Expo and a 2nd Prize at the SIDDHAHASTHA 2K26 national symposium.</li>' +
-				'<li>5 color themes and animated backgrounds (the moon button at the top, or the 🎨 button at the bottom left), a reading-progress bar at the top, a back-to-top button, and this AI assistant.</li>' +
+				'<li><b>5 color themes</b> (Classic, Ocean, Forest, Purple, Sunset) and <b>animated backgrounds</b> (Particles, Data Rain, Retro Grid, Hex Grid, or Off), from the moon button at the top or the 🎨 button at the bottom left.</li>' +
+				'<li>A glowing cursor trail on computers, a reading-progress bar at the top, a back-to-top button, and this AI assistant, which greets by time of day and suggests new questions after each answer.</li>' +
 				'</ul>'
 		},
 		{
