@@ -178,9 +178,9 @@
 				'<li><b>Languages &amp; Notebooks:</b> Python, SQL, Jupyter, Google Colab, Anaconda</li>' +
 				'<li><b>Data Analysis &amp; Visualization:</b> Pandas, NumPy, Matplotlib, Seaborn, Power BI, Tableau, Excel</li>' +
 				'<li><b>Machine Learning &amp; Deep Learning:</b> Scikit-learn, TensorFlow, PyTorch, MLflow</li>' +
-				'<li><b>Generative &amp; Agentic AI:</b> Hugging Face, LangChain, LangGraph, LlamaIndex, OpenAI API, Ollama, ChromaDB, FAISS</li>' +
-				'<li><b>Databases &amp; Big Data:</b> MySQL, MongoDB, Apache Spark, Databricks</li>' +
-				'<li><b>Deployment, Cloud &amp; Tools:</b> FastAPI, Streamlit, Docker, AWS, Azure, Google Cloud, Git, GitHub, VS Code</li>' +
+				'<li><b>Generative &amp; Agentic AI:</b> Hugging Face, LangChain, LangGraph, LlamaIndex, OpenAI API, Ollama, ChromaDB, FAISS, Gemini, Vertex AI</li>' +
+				'<li><b>Databases &amp; Big Data:</b> MySQL, MongoDB, Apache Spark, Databricks, Microsoft Fabric</li>' +
+				'<li><b>Deployment, Cloud &amp; Tools:</b> FastAPI, Streamlit, Docker, AWS, Azure, Google Cloud, Oracle Cloud (OCI), Git, GitHub, VS Code</li>' +
 				'</ul>' +
 				'<a href="#skills-section">See the Skills section</a> for the full overview.'
 		},
@@ -262,7 +262,7 @@
 		{
 			id: 'resume',
 			kw: [['resume', 3], ['cv', 3], 'curriculum vitae', ['download', 2], 'biodata'],
-			a: 'You can view and download Aasim\'s resume here: ' + ext(LINKS.resume, '📄 Open Resume') + '.'
+			a: 'You can view and download Aasim\'s resume here: ' + ext(LINKS.resume, '📄 Open Resume') + '. On the page, the <a href="#resume-section">Resume section</a> has a <b>View Resume</b> button that shows it in a pop-up without leaving the site.'
 		},
 		{
 			id: 'hire',
@@ -301,7 +301,7 @@
 				'<a href="#skills-section">Skills</a>, <a href="#project-section">Projects</a>, <a href="#certifications-section">Certifications</a>, <a href="#achievements-section">Achievements</a> and <a href="#contact-section">Contact</a>. ' +
 				'Open the menu with the &#9776; button at the top right; the same links are in Quick Navigation at the bottom of the page.' +
 				'<ul>' +
-				'<li><b>Projects:</b> project cards with View Details (case studies for SmartCity and Sales Forecasting), an "Ask AI about this project" button that opens this chat about that project, plus live GitHub stats.</li>' +
+				'<li><b>Projects:</b> filter buttons (All, Machine Learning, Data Analysis, Web Apps, Python), project cards with View Details (case studies for SmartCity and Sales Forecasting), an "Ask AI about this project" button that opens this chat about that project, plus live GitHub stats.</li>' +
 				'<li><b>Certifications:</b> six certificates from Microsoft, Oracle, Google Cloud, Stanford and Edunet Foundation, each with its certificate picture and a verification link.</li>' +
 				'<li><b>Contact:</b> a <a href="#get-in-touch">contact form</a>, email and resume download.</li>' +
 				'<li><b>Achievements:</b> five awards, including two 1st Prizes at the Project Expo and a 2nd Prize at the SIDDHAHASTHA 2K26 national symposium.</li>' +
