@@ -96,7 +96,7 @@
 		'<ul>' +
 		'<li><b>SmartCity Analytics Platform</b>: AI-powered full-stack urban data analytics (Python, FastAPI, React, Scikit-learn). ' + ext('https://smart-city-analytics-platform.onrender.com/login', 'Live') + ' · ' + ext('https://github.com/aasimansari1/smart-city-analytics-platform', 'Code') + '</li>' +
 		'<li><b>Sales Forecasting System</b>: five ML models, anomaly detection, RFM segmentation (Python, FastAPI, React, XGBoost, Prophet, LSTM). ' + ext('https://salescast-ai.onrender.com/dashboard', 'Live') + ' · ' + ext('https://github.com/aasimansari1/Sales-Forecasting-System', 'Code') + '</li>' +
-		'<li><b>AI-Powered Job Salary Estimator</b>: ML salary prediction app (Python, Streamlit, XGBoost, LightGBM, CatBoost). ' + ext('https://ai-powered-job-salary-estimator-5xngxaqnvtahas44bsxbys.streamlit.app/', 'Live') + ' · ' + ext('https://github.com/aasimansari1/AI-Powered-Job-Salary-Estimator', 'Code') + '</li>' +
+		'<li><b>AI-Powered Job Salary Estimator</b>: ML salary prediction app (Python, Streamlit, XGBoost, LightGBM). ' + ext('https://ai-powered-job-salary-estimator-5xngxaqnvtahas44bsxbys.streamlit.app/', 'Live') + ' · ' + ext('https://github.com/aasimansari1/AI-Powered-Job-Salary-Estimator', 'Code') + '</li>' +
 		'<li><b>Veltrix Resume</b>: resume builder (Next.js 14, TypeScript, Tailwind CSS). ' + ext('https://resume.technobites.tech/', 'Live') + '</li>' +
 		'<li><b>Password Strength Checker</b> in Python. ' + ext('https://github.com/aasimansari1/Python-Project/blob/71014378bdfe414de7b8dba5925c83d3fe61a7db/Password.py', 'Code') + '</li>' +
 		'</ul>' +
@@ -211,8 +211,8 @@
 			id: 'p-salary',
 			kw: [['salary estimator', 6], ['salary prediction', 6], ['job salary', 6], ['estimator', 4]],
 			a: '<b>AI-Powered Job Salary Estimator</b>: a data science application that predicts annual salaries with machine learning. No sign-up needed, predictions are instant.<br><br>' +
-				'<b>Built with:</b> Python, Streamlit, Scikit-learn, XGBoost, LightGBM, CatBoost and Plotly.<br>' +
-				'<b>Highlights:</b> predictions from 11 job factors with a salary range and confidence; five models compared (Ridge, Random Forest, XGBoost, LightGBM, CatBoost) with R², MAE, RMSE and 5-fold CV; career insights; PDF/CSV export.<br><br>' +
+				'<b>Built with:</b> Python, Streamlit, Scikit-learn, XGBoost, LightGBM and Plotly.<br>' +
+				'<b>Highlights:</b> predictions from 11 job factors with a salary range and confidence; four models compared (Ridge, Random Forest, XGBoost, LightGBM) with R², MAE, RMSE and 5-fold CV; career insights; PDF/CSV export.<br><br>' +
 				ext('https://ai-powered-job-salary-estimator-5xngxaqnvtahas44bsxbys.streamlit.app/', 'Open live app') + ' · ' + ext('https://github.com/aasimansari1/AI-Powered-Job-Salary-Estimator', 'View code')
 		},
 		{
